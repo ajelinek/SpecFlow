@@ -62,32 +62,71 @@ Most users should start with the minimal feature path.
 
 ## Install
 
-Interactive install:
+### Claude Code: plugin (recommended)
 
-```bash
-npx skills add ajelinek/SpecFlow
+```text
+/plugin install specflow --marketplace ajelinek/SpecFlow
 ```
 
-This opens the interactive installer so you can pick only the skills you want.
+On Claude Code before 2.1.275, add the marketplace first:
 
-Install all bundled skills:
-
-```bash
-npx skills add ajelinek/SpecFlow --skill '*'
+```text
+/plugin marketplace add ajelinek/SpecFlow
+/plugin install specflow@specflow
 ```
 
-This installs every available skill from the repo.
+From a shell, use `claude plugin marketplace add ajelinek/SpecFlow` and
+`claude plugin install specflow@specflow`. Add `--scope project` to install for one repository only.
 
-Preview available skills before installing:
+The plugin installs the full skill catalog and all five worker agents in one step. Skills are
+namespaced under the plugin, for example `/specflow:301-spec-implementation`; prompts like
+`Run 301 for invoice approval.` work as before. To update, run
+`claude plugin update specflow@specflow`, or turn on auto-update for the marketplace in `/plugin`.
+
+To pre-enable SpecFlow for everyone on a repository, commit this to `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "specflow": { "source": { "source": "github", "repo": "ajelinek/SpecFlow" } }
+  },
+  "enabledPlugins": { "specflow@specflow": true }
+}
+```
+
+Each collaborator still installs it once with `claude plugin install specflow@specflow --scope project`.
+
+### Codex: plugin (preview)
 
 ```bash
-npx skills add ajelinek/SpecFlow --list
+codex plugin marketplace add ajelinek/SpecFlow
+codex plugin add specflow@specflow
 ```
+
+To turn it off without uninstalling, set `enabled = false` under `[plugins."specflow@specflow"]` in
+`.codex/config.toml` or `~/.codex/config.toml`.
+
+The Codex plugin carries the skills. Run `specflow-setup` afterward to add the five worker agents,
+which Codex defines in its own TOML format.
+
+### Other tools: skills install
+
+Use the skills installer for GitHub Copilot CLI and OpenCode, to install only some skills, or to keep
+editable copies of the skills:
+
+```bash
+npx skills add ajelinek/SpecFlow              # pick skills interactively
+npx skills add ajelinek/SpecFlow --skill '*'  # install every skill
+npx skills add ajelinek/SpecFlow --list       # preview the catalog
+```
+
+This installs skills only. Run `specflow-setup` next to add the worker agents.
 
 ### Configure your coding tools
 
-After installing the skills, run `specflow-setup` to configure SpecFlow for **Claude Code,
-GitHub Copilot CLI, OpenCode, or Codex CLI** (one or several).
+The Claude Code plugin needs no further setup: the workers inherit your session model. Run
+`specflow-setup` to pin a model per worker role, to add the workers for Codex, or to configure
+**GitHub Copilot CLI or OpenCode** after a skills install.
 
 The setup skill asks for project-local or user-wide scope, checks current official documentation
 against installed tool versions, and configures the full skill catalog, five worker agents, and
@@ -99,8 +138,6 @@ to run bounded live verification tests, which may consume model tokens.
 Example: `Run specflow-setup for OpenCode and Codex CLI.`
 
 Setup configures SpecFlow files; it does not install coding applications or manage credentials.
-The manual agent installer below remains an alternative for copying Claude-format agents; it does
-not perform this multi-tool configuration.
 
 ## Custom Agents
 
@@ -112,9 +149,11 @@ SpecFlow includes supporting worker agents in `agents/`:
 - `reviewer`
 - `validator`
 
-The main install covers skills only. The worker agents are optional.
+The Claude Code plugin installs them as `specflow:coder`, `specflow:reviewer`, and so on. A
+bare-named copy (`coder`) in `.claude/agents/` or `~/.claude/agents/` takes precedence, which is how
+`specflow-setup` pins a different model for a role.
 
-Copy the bundled agents into any directory you choose:
+After a skills-only install, copy the bundled agents into any directory you choose:
 
 ```bash
 ./install/install-agents.sh --path=/path/to/agents-dir
@@ -134,9 +173,6 @@ Claude Code project-local:
 
 You can also copy them manually if you prefer: copy the files into `~/.claude/agents/` or
 `.claude/agents/`.
-
-If your setup does not support the bundled `model` value in one of these files, edit the copied
-agent file and replace or remove that field.
 
 Site-specific install notes live on the docs site.
 

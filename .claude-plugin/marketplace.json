@@ -1,0 +1,15 @@
+{
+  "name": "specflow",
+  "owner": {
+    "name": "Adam Jelinek",
+    "url": "https://github.com/ajelinek"
+  },
+  "description": "SpecFlow: a lightweight, spec-driven workflow for building software with AI.",
+  "plugins": [
+    {
+      "name": "specflow",
+      "source": "./",
+      "description": "The full SpecFlow skill catalog plus the five worker agents."
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import PromptBlock from '../../../components/PromptBlock.astro';
 
 ## What this skill is for
 
-`specflow-setup` configures SpecFlow in the coding tools you actually use: **Claude Code, GitHub Copilot CLI, OpenCode, and Codex CLI** (one, several, or all four). It is the recommended step right after `npx skills add`, and it replaces hand-copying agent files.
+`specflow-setup` configures SpecFlow in the coding tools you actually use: **Claude Code, GitHub Copilot CLI, OpenCode, and Codex CLI** (one, several, or all four). It is the recommended step after `npx skills add` or a Codex plugin install, and it replaces hand-copying agent files. With the Claude Code plugin it is optional: run it to pin a model per worker role.
 
 It delivers configuration, not a new installer:
 
@@ -25,7 +25,7 @@ It delivers configuration, not a new installer:
 
 ## When to use it
 
-- Right after installing the skills, before your first feature
+- Right after a skills or Codex plugin install, before your first feature
 - When you add another coding tool to a project you already set up
 - When agents, models, or tool settings are stale or broken after a tool upgrade
 - When you want to change which model a worker role uses
@@ -70,5 +70,7 @@ You do not review or approve a setup plan. The result is a short report of what 
 Your first feature. Start with the minimal path in [Getting Started](../../getting-started/), or build project context with the `100` series first.
 
 ## Relationship to Custom Agents
+
+On Claude Code, the plugin already installs the five workers as `specflow:coder` and so on. To pin a different model for one role, setup adds a bare-named copy such as `.claude/agents/coder.md`, which takes precedence over the plugin's agent.
 
 The [Custom Agents](../../getting-started/custom-agents/) page documents the manual alternative: a shell installer that copies the Claude-format agent files. It does not configure models, other tools, or settings. Use `specflow-setup` unless you specifically want a plain file copy.

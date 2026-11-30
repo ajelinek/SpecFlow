@@ -1,6 +1,6 @@
 ---
 title: Getting Started
-description: Install the skills, run specflow-setup to configure your coding tools, and choose the workflow path that fits your project.
+description: Install the SpecFlow plugin or skills, run specflow-setup when needed, and choose the workflow path that fits your project.
 section: getting-started
 order: 1
 sidebar:
@@ -12,36 +12,44 @@ import PromptBlock from '../../components/PromptBlock.astro';
 
 SpecFlow is a lightweight, spec-driven workflow for building software with AI. It is a catalog of skills and optional worker agents covering project setup, feature design, implementation, cleanup, and defect resolution, without replacing your coding standards or framework rules.
 
-## 1. Install the skills
+## 1. Install SpecFlow
 
-Install interactively and choose only the skills you want:
+**Claude Code (recommended):** install the plugin. It brings the full skill catalog and all five worker agents.
 
-```bash
-npx skills add ajelinek/SpecFlow
+```text
+/plugin install specflow --marketplace ajelinek/SpecFlow
 ```
 
-Install the full catalog:
+On Claude Code before 2.1.275, run `/plugin marketplace add ajelinek/SpecFlow` and then `/plugin install specflow@specflow`. Skills appear as `/specflow:<skill>`, and number shorthand such as `Run 301` still works.
+
+**Codex (preview):** add the marketplace, then install the plugin.
 
 ```bash
-npx skills add ajelinek/SpecFlow --skill '*'
+codex plugin marketplace add ajelinek/SpecFlow
+codex plugin add specflow@specflow
 ```
 
-Add `--list` to preview the available skills first.
+**GitHub Copilot CLI, OpenCode, or a subset of skills:** use the skills installer.
 
-<Callout tone="tip" title="Skills install versus tool setup">
-  `npx skills add ...` only installs the SpecFlow skills. Step 2 configures them, along with the worker agents and model routing, for your coding tools.
+```bash
+npx skills add ajelinek/SpecFlow              # pick skills interactively
+npx skills add ajelinek/SpecFlow --skill '*'  # install every skill
+```
+
+<Callout tone="tip" title="Plugin versus skills install">
+  The Claude Code plugin includes the worker agents. The Codex plugin and `npx skills add` install skills only; step 2 adds the workers for those tools.
 </Callout>
 
-## 2. Run `specflow-setup`
+## 2. Run `specflow-setup` (when needed)
 
-After installing the skills, run the setup skill from your coding tool:
+With the Claude Code plugin you can skip this step: the workers inherit your session model. Run setup to pin a model per worker role, to add the workers for Codex, or to configure Copilot CLI or OpenCode:
 
 <PromptBlock title="Run this" text={`Run specflow-setup.`} />
 
 It configures SpecFlow for **Claude Code, GitHub Copilot CLI, OpenCode, and Codex CLI** — one or several. You choose project-local or user-wide scope and confirm the model for each worker role (`coder`, `validator`, `designer`, `reviewer`, `decider`). Existing settings are preserved, and conflicts need your approval. It does not install coding tools or manage credentials. See **[SpecFlow Setup](../support-skills/specflow-setup/)** for details.
 
 <Callout tone="tip" title="When the workers matter most">
-  Full `301`, `302`, `401`, and `402` runs are designed around these workers. You can start without them. To copy the Claude-format agent files by hand, use **[Custom Agents](./custom-agents/)**.
+  Full `301`, `302`, `401`, and `402` runs are designed around these workers. To copy the Claude-format agent files by hand after a skills install, use **[Custom Agents](./custom-agents/)**.
 </Callout>
 
 ## 3. Initialize `.specflow/` guidance
@@ -81,7 +89,7 @@ The Comprehensive and Conservative paths finish with `401-cleanup`, run once for
 ## Next
 
 <Callout tone="core" title="You are done with setup">
-  You now have the skills installed, your tools configured, and the minimal feature workflow.
+  You now have SpecFlow installed, your tools configured, and the minimal feature workflow.
 </Callout>
 
 - **[Project Foundation](../project-foundation/)** — the larger lifecycle docs

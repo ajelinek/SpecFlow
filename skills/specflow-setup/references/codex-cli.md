@@ -31,6 +31,12 @@ differ substantially in agent definitions, profiles, and multi-agent controls.
 - Configuration: `.codex/config.toml` and `$CODEX_HOME/config.toml`. Trusted project layers and
   managed requirements affect effective behavior. Do not grant project trust automatically.
 
+**Plugin installs.** The `specflow@specflow` Codex plugin (`.codex-plugin/plugin.json`,
+`.agents/plugins/marketplace.json` in the SpecFlow repo) supplies the skills only. Do not also copy the
+skills into `.agents/skills/`. Still translate and install the five workers as standalone TOML agents.
+If a current release proves plugin-level `agents/` discovery for this plugin, report it and avoid
+installing duplicates.
+
 Illustrative standalone-agent skeleton; fill it with the actual contract and confirmed model:
 
 ```toml

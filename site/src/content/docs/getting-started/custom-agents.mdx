@@ -10,11 +10,11 @@ sidebar:
 
 import Callout from '../../../components/Callout.astro';
 
-<Callout tone="core" title="Recommended: use specflow-setup">
-  Run `specflow-setup` after installing the skills. It configures the same five workers for Claude Code, GitHub Copilot CLI, OpenCode, and Codex CLI, with model routing you confirm per role. See **[SpecFlow Setup](../../support-skills/specflow-setup/)**. The steps below are the manual alternative: they copy the Claude-format agent files and do not configure other tools or settings.
+<Callout tone="core" title="Recommended: install the plugin">
+  On Claude Code, the SpecFlow plugin installs all five workers as `specflow:coder`, `specflow:reviewer`, and so on; see **[Getting Started](../)**. On other tools, run `specflow-setup`; see **[SpecFlow Setup](../../support-skills/specflow-setup/)**. The steps below are the manual alternative after a skills-only install: they copy the Claude-format agent files and do not configure other tools or settings.
 </Callout>
 
-Install the main SpecFlow skills first. Then add the bundled worker agents manually only if you prefer a plain file copy.
+A bare-named copy such as `.claude/agents/coder.md` takes precedence over the plugin's `specflow:coder`, so copying an agent is also how you give one role a different model.
 
 SpecFlow ships five supporting worker agents in `agents/`:
 
@@ -29,15 +29,7 @@ SpecFlow ships five supporting worker agents in `agents/`:
 </Callout>
 
 <Callout tone="tip" title="Model Configuration">
-  The worker agents ship pre-configured with Claude Code model aliases. Edit the installed agent
-  files if you want different models.
-
-  **Defaults:**
-  - `coder`: `sonnet` (requires high reasoning and coding capability)
-  - `validator`: `haiku` (fast and cheap, just runs scripts)
-  - `designer`: `opus` (generates one visual direction per call; optional for `106`. `108` requires three independent design subagents for page-design runs; index-only maintenance skips them. `107` has no required designer calls)
-  - `reviewer`: `sonnet` (grounded review against explicit criteria)
-  - `decider`: `opus` (the highest-stakes calls in a headless `901` run — nothing else double-checks them)
+  The worker agents set no model, so they inherit your session model. Add a `model` field to a copied agent file to pin one for that role.
 </Callout>
 
 ## Claude Code
@@ -80,16 +72,14 @@ Example target directories:
 - Claude Code global: `~/.claude/agents/`
 - Claude Code project-local: `.claude/agents/`
 
-If your setup does not support the model named in one of these files, replace or remove
-the `model` field after copying.
-
 ## Important Split
 
-- Use `npx skills add ...` for the main SpecFlow install
+- Use the Claude Code plugin for the main install; it includes these agents
+- Use `npx skills add ...` for other tools or a subset of skills
 - Use `specflow-setup` to configure your coding tools, workers, and models
 - Use the `curl ... | sh -s -- --path=...` installer only if you want a manual copy of the worker agents
 - Edit copied agent files if you want different `model` values
 
-These agents are installed separately, but they are the intended support structure for full
+These agents are optional, but they are the intended support structure for full
 `301`, `302`, `401`, and `402` runs, plus the `900-feedback-loop` and `901-feature-loop`
 orchestration loops.

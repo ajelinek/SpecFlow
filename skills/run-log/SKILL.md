@@ -134,6 +134,10 @@ rg '"status":"blocked"' "$ROOT"/*/events.jsonl
 3. **Dispatch.** Append the `dispatch`, then call the worker with only:
    `Run log: <absolute LOG path> · dispatch: <id>. Follow your run-log protocol.`
    Parallel workers: append every dispatch line first, then make the calls.
+   **Worker names are roles.** `@coder`, `@reviewer`, `@validator`, `@designer`, and `@decider`
+   mean the installed agent for that role: a bare-named agent (`coder`) when one exists, since that
+   is a user or project copy, otherwise the plugin's `specflow:coder`. Skill names work the same way
+   (`run-log` or `specflow:run-log`). The log's `role` field keeps the bare role name.
 4. **Collect.** Read the result line (`re` = the ID); use only that, not the worker's reply text.
    For a worker without shell access or without the protocol (designer, `@explore`, general agents),
    paste the dispatch line, its pinned brief line, and the result lines named in `in` into the

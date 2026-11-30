@@ -72,7 +72,7 @@ If the option set or necessary state is missing, or verification contradicts the
 
 Issue all three Agent calls together in one message, as foreground calls
 (`run_in_background: false`). Use `subagent_type: general-purpose` and `model: opus` — never
-`subagent_type: decider`, which would recurse.
+`subagent_type: decider` or `specflow:decider`, which would recurse.
 
 Each sub-agent starts cold, so its prompt must be self-contained: the question and options verbatim;
 Step 1's findings inlined (not "go read the file"); the Decision Method and Output Format below,

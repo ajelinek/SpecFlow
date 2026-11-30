@@ -32,6 +32,19 @@ examples below are leads for the installed version, not an evergreen generated t
 - Invocation-level models can override configured worker models. Inspect blanket subagent environment
   overrides, including FORCE behavior, without changing them silently. Report effective conflicts.
 
+## Plugin installs
+
+The recommended Claude Code install is the `specflow@specflow` plugin (`claude plugin list` shows it).
+It supplies every skill as `specflow:<id>` and the five workers as `specflow:<role>`, with no `model`
+set, so they inherit the session model. Do not copy skills or agents alongside it.
+
+- Model routing: plugin files are replaced on update, so never edit the plugin cache. To pin a role's
+  model, write a bare-named agent (`coder.md`, the full canonical contract plus `model`/`effort`) to
+  the selected scope's agents directory. Project and user agents outrank plugin agents, and SpecFlow
+  skills dispatch the bare name when it exists (`run-log`, "Worker names are roles").
+- Roles left on the session model need no file. Never create a bare copy without a confirmed model.
+- Plugin agents ignore `hooks`, `mcpServers`, and `permissionMode`; a bare copy is needed for those too.
+
 ## Isolation, skills, and instructions
 
 A skill run in a subagent gets a fresh child context, **not** a conversation-history clone. The

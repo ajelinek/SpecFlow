@@ -38,9 +38,9 @@ It separates feature intent, expected behavior, implementation, and cleanup, and
 </details>
 
 <details>
-<summary>Does `npx skills add` install the worker agents too?</summary>
+<summary>Does the install include the worker agents?</summary>
 
-No. It installs the skills only. Run `specflow-setup` afterward to configure the worker agents and models, or copy the agent files by hand with [Custom Agents](../getting-started/custom-agents/).
+The Claude Code plugin does: it installs all five as `specflow:coder`, `specflow:reviewer`, and so on. The Codex plugin and `npx skills add` install the skills only. For those, run `specflow-setup` afterward to configure the worker agents and models, or copy the agent files by hand with [Custom Agents](../getting-started/custom-agents/).
 
 </details>
 

@@ -1,0 +1,21 @@
+{
+  "name": "specflow",
+  "version": "0.1.0",
+  "description": "Lightweight spec-driven workflow for building software with AI: the full SpecFlow skill catalog.",
+  "author": { "name": "Adam Jelinek", "url": "https://github.com/ajelinek" },
+  "homepage": "https://ajelinek.github.io/SpecFlow",
+  "repository": "https://github.com/ajelinek/SpecFlow",
+  "keywords": ["spec-driven", "workflow", "gherkin", "tdd", "skills"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "SpecFlow",
+    "shortDescription": "Spec-driven AI workflow",
+    "longDescription": "Define a feature, describe its expected behavior in Gherkin, then design, review, implement tests-first, and clean it up. Run specflow-setup to add the five worker agents.",
+    "developerName": "Adam Jelinek",
+    "category": "Productivity",
+    "capabilities": [],
+    "websiteURL": "https://ajelinek.github.io/SpecFlow",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

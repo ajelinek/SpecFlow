@@ -37,21 +37,24 @@ The number prefix groups skills into a predictable progression and doubles as pr
 
 ## Install options
 
-Install interactively and choose only the skills you want:
+On Claude Code, install the plugin. It includes every skill below plus the five worker agents:
 
-```bash
-npx skills add ajelinek/SpecFlow
+```text
+/plugin install specflow --marketplace ajelinek/SpecFlow
 ```
 
-Install the full catalog:
+Plugin skills are namespaced, for example `/specflow:301-spec-implementation`. On Codex, run `codex plugin marketplace add ajelinek/SpecFlow` and then `codex plugin add specflow@specflow`.
+
+For GitHub Copilot CLI, OpenCode, or a subset of skills, use the skills installer:
 
 ```bash
-npx skills add ajelinek/SpecFlow --skill '*'
+npx skills add ajelinek/SpecFlow              # pick skills interactively
+npx skills add ajelinek/SpecFlow --skill '*'  # install every skill
 ```
 
 Add `--list` to preview the available skills first.
 
-After installing, run **[`specflow-setup`](../support-skills/specflow-setup/)** to configure the skills, worker agents, and models for your coding tools. To copy the agents by hand, see **[Custom Agents](../getting-started/custom-agents/)**.
+After a skills or Codex install, run **[`specflow-setup`](../support-skills/specflow-setup/)** to configure the worker agents and models for your coding tools. To copy the agents by hand, see **[Custom Agents](../getting-started/custom-agents/)**.
 
 ## Catalog
 

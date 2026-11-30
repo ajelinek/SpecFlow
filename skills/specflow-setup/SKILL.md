@@ -81,7 +81,10 @@ overrides, active provider/account availability without exposing credentials, an
 Use advertised tools and installed `--help`; do not assume a tool name or flag from another harness.
 
 Inventory skills, agents, settings, instruction files, custom discovery roots, and duplicate IDs at
-both project and user scope. Resolve symlinks and source ownership before planning edits. A source
+both project and user scope. Detect an installed SpecFlow **plugin** (`specflow@specflow` on Claude
+Code or Codex): it already supplies the skill catalog, and on Claude Code the five workers as
+`specflow:<role>`. Do not install copies of what the plugin supplies; configure only what it lacks
+(see the tool adapter). Report a plugin plus standalone copies as a duplicate for the user to resolve. Resolve symlinks and source ownership before planning edits. A source
 may be a shared package installation: writing through its link changes other tools/projects.
 Do not dump secrets, provider credential files, or full environment values into chat/reports.
 If a relevant file cannot safely be inspected, report the unknown and ask rather than overwrite it.
