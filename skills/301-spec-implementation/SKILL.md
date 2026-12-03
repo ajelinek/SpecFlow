@@ -307,7 +307,8 @@ still apply. Targeted checks never replace broader acceptance gates owned by the
       when 301 is the top-level skill. Report implemented scope/scenarios, files created versus extended and their reuse
       justifications, new dependencies, red/green evidence, tested scope and selection rationale,
       checks not run/remaining risks, baseline issues, design decisions, review verdict/findings and
-      dispositions, consumed `repair_rounds`, any caller resolution, and final validator results.
+      dispositions, consumed `repair_rounds`, any caller resolution, final validator results, and
+      every **doc drift** note (from workers or your own review; D01-D08 are never edited here).
       Targeted green is not full-suite green. Recommend a separately scoped `401` only when warranted.
 
 **Interrupted runs:** Resume from the run log: the last `state`, the latest brief revision, and any

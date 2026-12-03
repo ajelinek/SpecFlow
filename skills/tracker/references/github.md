@@ -1,7 +1,7 @@
 # Tracker — GitHub mode
 
 Every command takes `--repo "$R"`, where `R` is `github.repo` from `.specflow/specflow.json`, or
-the repo `specflow-setup` passes in for `setup` and `import` (they run before the config exists). Needs
+the repo `specflow-setup` passes in for `setup` and `import` (they run before the `tracker` key is set). Needs
 only the `repo` scope and plain `gh`. A GitHub MCP server may be used where connected, but only for
 calls it fully covers; sub-issues and blocked-by links stay on `gh api`.
 
@@ -225,6 +225,7 @@ them for the caller to commit. When `R` is another repo, skip the templates and 
    gh api "repos/$R/issues/$PARENT/sub_issues" --jq '.[].number'
    gh api "repos/$R/issues/$N/dependencies/blocked_by" --jq '.[].number'
    ```
-5. **Delete** D10, D11 and the imported files with `git rm`, then write `.specflow/specflow.json`
-   with `"tracker": "github"` and the repo. This is the only place the config is written when there
+5. **Delete** D10, D11 and the imported files with `git rm`, then set `"tracker": "github"` and
+   `github.repo` in `.specflow/specflow.json`, creating it if missing and keeping its other keys
+   (`models`). This is the only place the config is written when there
    was something to import. Leave the commit to the caller.

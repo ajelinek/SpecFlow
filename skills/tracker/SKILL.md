@@ -24,6 +24,9 @@ Read `.specflow/specflow.json` at the repository root. No file, or no `tracker` 
 { "tracker": "github", "github": { "repo": "owner/name" } }
 ```
 
+The same file may hold `models` (worker model pins, read by `run-log`); keep other keys when
+writing it.
+
 - **`local`** — today's files: `.specflow/docs/D10-feature-overview.md`,
   `.specflow/docs/D11-exploratory-defects.md`, and `.specflow/features/<fid>-<slug>/`
   (`overview.md`, `specs.feature`). The calling skill edits them exactly as its own steps and

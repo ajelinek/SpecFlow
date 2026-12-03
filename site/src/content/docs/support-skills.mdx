@@ -7,13 +7,13 @@ sidebar:
 
 import Callout from '../../components/Callout.astro';
 
-Four skills sit outside the main SpecFlow lifecycle but support it directly. `specflow-setup` runs once after installing the skills and again whenever your tools change, and `context-manager` can be used at any point in a project. `gap-check` and `engineering-principles` are different — they are not meant to be invoked directly; they only run when another skill or agent loads them by name.
+Four skills sit outside the main SpecFlow lifecycle but support it directly. `specflow-setup` runs once per project and again when you change one of its choices, and `context-manager` can be used at any point in a project. `gap-check` and `engineering-principles` are different — they are not meant to be invoked directly; they only run when another skill or agent loads them by name.
 
 ## The bonus skills
 
 | Skill | What it does |
 |---|---|
-| `specflow-setup` | Configures SpecFlow for Claude Code, GitHub Copilot CLI, OpenCode, and Codex CLI: the skill catalog, the five worker agents, and confirmed per-role model routing |
+| `specflow-setup` | Sets up a project: backlog tracker (local or GitHub), `.specflow/AGENTS.md`, optional per-role worker models, and the five workers for non-Claude tools |
 | `context-manager` | Creates or refreshes `AGENTS.md` guidance so coding agents can navigate the repo accurately |
 | `gap-check` | Resolves a workflow's declared Required Inputs from existing context first, then asks about only what's left, one question at a time with a recommended answer |
 | `engineering-principles` | Defines the shared engineering principles every design, build, and cleanup pass follows, led by reuse over creation |
@@ -28,7 +28,7 @@ Four skills sit outside the main SpecFlow lifecycle but support it directly. `sp
 
 ## Skills in this section
 
-- **[SpecFlow Setup](./specflow-setup/)** — configure SpecFlow for your coding tools, workers, and models
+- **[SpecFlow Setup](./specflow-setup/)** — tracker, `.specflow/AGENTS.md`, worker models, and workers for non-Claude tools
 - **[Context Manager](./context-manager/)** — create or refresh AGENTS.md guidance
 - **[Gap Check](./gap-check/)** — resolve a workflow's Required Inputs with minimum friction
 - **[Engineering Principles](./engineering-principles/)** — reuse over creation, plus the supporting principles

@@ -1,6 +1,6 @@
 ---
 title: Getting Started
-description: Install the SpecFlow plugin or skills, run specflow-setup when needed, and choose the workflow path that fits your project.
+description: Install the SpecFlow plugin or skills, run specflow-setup once per project, and choose the workflow path that fits your project.
 section: getting-started
 order: 1
 sidebar:
@@ -40,25 +40,25 @@ npx skills add ajelinek/SpecFlow --skill '*'  # install every skill
   The Claude Code plugin includes the worker agents. The Codex plugin and `npx skills add` install skills only; step 2 adds the workers for those tools.
 </Callout>
 
-## 2. Run `specflow-setup` (when needed)
+## 2. Run `specflow-setup`
 
-With the Claude Code plugin you can skip this step: the workers inherit your session model. Run setup to pin a model per worker role, to add the workers for Codex, or to configure Copilot CLI or OpenCode:
+Run it once in each project:
 
 <PromptBlock title="Run this" text={`Run specflow-setup.`} />
 
-It configures SpecFlow for **Claude Code, GitHub Copilot CLI, OpenCode, and Codex CLI** — one or several. You choose project-local or user-wide scope and confirm the model for each worker role (`coder`, `validator`, `designer`, `reviewer`, `decider`). Existing settings are preserved, and conflicts need your approval. It does not install coding tools or manage credentials. See **[SpecFlow Setup](../support-skills/specflow-setup/)** for details.
+It asks where the backlog lives (local files or GitHub issues), writes `.specflow/AGENTS.md`, and offers to pin a model per worker role (`coder`, `validator`, `designer`, `reviewer`, `decider`); unpinned roles use your session model. For Codex, Copilot CLI, or OpenCode it also installs the five workers. It writes project files only. See **[SpecFlow Setup](../support-skills/specflow-setup/)** for details.
 
 <Callout tone="tip" title="When the workers matter most">
   Full `301`, `302`, `401`, and `402` runs are designed around these workers. To copy the Claude-format agent files by hand after a skills install, use **[Custom Agents](./custom-agents/)**.
 </Callout>
 
-## 3. Initialize `.specflow/` guidance
+## 3. About `.specflow/` guidance
 
-Setup asks about this separately. If you skipped it, run it yourself:
+Setup writes this for you. To write it without running setup:
 
 <PromptBlock title="Run this" text={`Run context-manager in initialize mode.`} />
 
-This creates `.specflow/AGENTS.md`, a short guide to how `.specflow/context/`, `.specflow/docs/`, and `.specflow/features/` are organized. It also states the isolation rule: each feature folder is a point-in-time snapshot, and the agent won't read a sibling feature's folder unless you ask. It is a one-time step.
+This creates `.specflow/AGENTS.md`, a short guide to how `.specflow/context/`, `.specflow/docs/`, and `.specflow/features/` are organized. It states the isolation rule (each feature folder is a point-in-time snapshot, and the agent won't read a sibling feature's folder unless you ask) and the doc rule: design docs stay high level, and implementation work reports doc drift instead of editing them. It is a one-time step.
 
 ## 4. Run the minimal feature path
 

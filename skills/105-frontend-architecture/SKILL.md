@@ -22,6 +22,12 @@ D05 explains their frontend application. D06 owns visual direction; D07 owns pro
 page inventory. Reference those decisions when present rather than repeat them. Upstream documents
 are useful context, not prerequisites when the relevant decisions are already known.
 
+**Altitude.** D05 records the decisions a feature must follow, not what the code already says. Leave
+out component, store, or hook inventories, route lists (D07), and prop-level detail; keep the folder
+tree to its top-level boundaries (about two levels), not every directory. Aim for about 120 lines;
+when an update would grow past it, condense or replace rather than append. On a rerun, change only
+the sections whose decisions changed; don't re-describe the code.
+
 **Output path**: `.specflow/docs/D05-frontend-architecture.md`
 
 ---

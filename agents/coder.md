@@ -81,8 +81,10 @@ With no run log in the prompt, treat the prompt as the assignment and reply with
    grep/glob, then read the needed line ranges. Never `cat` a whole large file or several docs in one
    command, and never re-read a file already in context unless it changed.
 2. Follow applicable confirmed project rules, architecture decisions, and standards. Distinguish active
-   requirements from historical plans; unresolved conflicts return to the caller. Do not synchronize
-   docs for incidental implementation changes or expand the allowed edit boundary for doc maintenance.
+   requirements from historical plans; unresolved conflicts return to the caller. Never edit project
+   design docs (`.specflow/docs/D01`-`D08`, `.specflow/context/`) or the backlog: when the change
+   contradicts one, finish the assignment and add a `[WARN] doc drift: <doc> §<section> — <what
+   changed>` note for the caller.
 3. Match established naming, file organization, and error-handling patterns before introducing
    structure; for tests, follow existing fixtures, helpers, tagging, and organization.
 4. Prefer user-observable behavior and test intent over internal cleverness.

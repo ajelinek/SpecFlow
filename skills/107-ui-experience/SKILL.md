@@ -25,6 +25,12 @@ these decisions to an individual page.
 `106` and `107` are independently optional and can run in either order. Use existing context when
 sufficient; missing upstream documents are not a reason to generate the whole planning series.
 
+**Altitude.** D07 records the decisions a feature must follow, not what the code already says. Leave
+out per-screen scripts, field lists, copy text, and per-page layouts (D08); keep each page or route
+entry to a line or two. Aim for about 120 lines; when an update would grow past it, condense or
+replace rather than append. On a rerun, change only the sections whose decisions changed; don't
+re-describe the code.
+
 **Output path**: `.specflow/docs/D07-ui-experience.md`
 
 ---

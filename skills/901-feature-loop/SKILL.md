@@ -473,4 +473,6 @@ entries). Each line has a `type` and `ts` (ISO 8601):
       round, gate results and repair rounds, Feedback Pass iteration counts and outstanding items with
       how the Feature Review resolved them, actual reviewer verdicts, decider-selected approaches and
       remaining risks, Feature Review advisories, final validation result, the merge commit (or terminal
-      reason), and every Decision Consult with its resolution.
+      reason), every Decision Consult with its resolution, and every **doc drift** note collected
+      from the run (D01-D08 are never edited during the loop; the user decides whether to rerun the
+      owning `1xx` skill).

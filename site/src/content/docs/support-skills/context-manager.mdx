@@ -20,11 +20,11 @@ This skill works from repository evidence, not assumptions — it uses `@explore
 - `.specflow/AGENTS.md`, when `.specflow/` exists — describes the `context/`/`docs/`/`features/` layout and states the feature isolation rule (don't read a sibling feature's folder unless asked)
 
 <Callout tone="tip" title="`initialize` mode">
-  Besides `generate`/`refresh`, `context-manager` has a fast `initialize` mode: it only checks whether `.specflow/AGENTS.md` exists and writes it from a fixed template if not — no repo research. [`specflow-setup`](../specflow-setup/) reuses it when you approve project initialization, and you can also run it yourself once after installing the skills — see [Getting Started](../../getting-started/). No other skill calls it automatically, so the feature isolation rule stays in place without re-checking on every feature.
+  Besides `generate`/`refresh`, `context-manager` has a fast `initialize` mode: it only checks whether `.specflow/AGENTS.md` exists and writes it from a fixed template if not — no repo research. [`specflow-setup`](../specflow-setup/) runs it for you, and you can also run it yourself once after installing the skills — see [Getting Started](../../getting-started/). No other skill calls it automatically, so the feature isolation rule stays in place without re-checking on every feature.
 </Callout>
 
 <Callout tone="tip" title="Discovery of AGENTS.md varies by tool">
-  The filename is always `AGENTS.md`, but whether a tool loads it automatically, and whether nested files apply by subtree, varies by agent. Claude Code, for one, does not read a bare `AGENTS.md` on its own. `context-manager` does not create `CLAUDE.md` or other tool-specific files unless you explicitly ask. Use [`specflow-setup`](../specflow-setup/) to make sure each tool you use can find the guidance.
+  The filename is always `AGENTS.md`, but whether a tool loads it automatically, and whether nested files apply by subtree, varies by agent. Claude Code, for one, does not read a bare `AGENTS.md` on its own. `context-manager` does not create `CLAUDE.md` or other tool-specific files unless you explicitly ask. [`specflow-setup`](../specflow-setup/) offers a one-line pointer in root `CLAUDE.md` or `AGENTS.md` so each tool finds it.
 </Callout>
 
 ## Legacy CLAUDE.md files

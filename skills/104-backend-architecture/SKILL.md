@@ -19,6 +19,12 @@ D03 owns data definitions; D04 explains runtime access and where rules are enfor
 actual or confirmed backend shape, whether framework handlers, serverless functions, services, or
 another structure. No mandatory service/repository layers or default libraries.
 
+**Altitude.** D04 records the decisions a feature must follow, not what the code already says. Leave
+out endpoint or route catalogs, request/response schemas, per-handler descriptions, environment
+variables, and file listings; name at most one example path per pattern. Aim for about 100 lines;
+when an update would grow past it, condense or replace rather than append. On a rerun, change only
+the sections whose decisions changed; don't re-describe the code.
+
 **Output path**: `.specflow/docs/D04-backend-architecture.md`
 
 ---

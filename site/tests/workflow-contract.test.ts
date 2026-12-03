@@ -428,12 +428,6 @@ it('301 re-enters the pending phase with a caller resolution rather than running
   expect(content).toMatch(/otherwise obtain a new caller resolution for the changed evidence/);
 });
 
-it('runtime setup preserves decider handoffs and caller-resolution re-entry at review limits', () => {
-  const content = readWorkflow('skills/specflow-setup/references/execution-intent.md').replace(/\s+/g, ' ');
-  expect(content).toMatch(/review-limit handoffs.*decider.*not terminal outcomes or cap resets/);
-  expect(content).toMatch(/caller-resolution re-entry.*fail-closed executable validation/);
-});
-
 it('301 preserves tests-first checkpoints, fresh diff review, and one final multi-mode validator', () => {
   const content = implementationWorkflow();
   expect(content).toMatch(/one implementation coder/i);

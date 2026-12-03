@@ -15,7 +15,8 @@ Keep required structured syntax unchanged.
 
 These principles govern how much code a change adds and where it goes. Project rules, architecture
 docs (D01-D08), and stack-specific standards skills govern how that code is written. When the two
-conflict, follow the project rule and flag the conflict.
+conflict, follow the project rule and flag the conflict. Code work reads those docs but never edits
+them; a contradiction becomes a doc drift note for the user.
 
 ---
 

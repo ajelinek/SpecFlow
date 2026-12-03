@@ -14,7 +14,7 @@ import Callout from '../../../components/Callout.astro';
   On Claude Code, the SpecFlow plugin installs all five workers as `specflow:coder`, `specflow:reviewer`, and so on; see **[Getting Started](../)**. On other tools, run `specflow-setup`; see **[SpecFlow Setup](../../support-skills/specflow-setup/)**. The steps below are the manual alternative after a skills-only install: they copy the Claude-format agent files and do not configure other tools or settings.
 </Callout>
 
-A bare-named copy such as `.claude/agents/coder.md` takes precedence over the plugin's `specflow:coder`, so copying an agent is also how you give one role a different model.
+A bare-named copy such as `.claude/agents/coder.md` takes precedence over the plugin's `specflow:coder`, which lets you customize a contract; the copy no longer follows plugin updates. To change only a role's model, use `models` in `.specflow/specflow.json` instead (see **[SpecFlow Setup](../../support-skills/specflow-setup/)**).
 
 SpecFlow ships five supporting worker agents in `agents/`:
 
@@ -29,7 +29,7 @@ SpecFlow ships five supporting worker agents in `agents/`:
 </Callout>
 
 <Callout tone="tip" title="Model Configuration">
-  The worker agents set no model, so they inherit your session model. Add a `model` field to a copied agent file to pin one for that role.
+  The worker agents set no model, so they inherit your session model. On Claude Code, pin a role with `models` in `.specflow/specflow.json`; it overrides the agent file at dispatch. In a copied file for another tool, add that tool's `model` field.
 </Callout>
 
 ## Claude Code
@@ -76,9 +76,9 @@ Example target directories:
 
 - Use the Claude Code plugin for the main install; it includes these agents
 - Use `npx skills add ...` for other tools or a subset of skills
-- Use `specflow-setup` to configure your coding tools, workers, and models
+- Use `specflow-setup` once per project: tracker, `.specflow/AGENTS.md`, model pins, and workers for non-Claude tools
 - Use the `curl ... | sh -s -- --path=...` installer only if you want a manual copy of the worker agents
-- Edit copied agent files if you want different `model` values
+- Pin models in `.specflow/specflow.json`; edit copied files only to change a contract
 
 These agents are optional, but they are the intended support structure for full
 `301`, `302`, `401`, and `402` runs, plus the `900-feedback-loop` and `901-feature-loop`

@@ -1,6 +1,6 @@
 {
   "name": "specflow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Lightweight spec-driven workflow for building software with AI: the full SpecFlow skill catalog.",
   "author": { "name": "Adam Jelinek", "url": "https://github.com/ajelinek" },
   "homepage": "https://ajelinek.github.io/SpecFlow",

@@ -16,6 +16,13 @@ Model the project's data and the rules that govern it. Use DBML for relational s
 retain domain-level Markdown modeling for non-relational data. This skill authors the model, not
 migrations, database enforcement code, ORM models, or API contracts.
 
+**Altitude.** D03 records the decisions a feature must follow, not what the code already says. Leave
+out storage tuning (indexes, partitions), migration history, ORM mappings, and API payloads. Once
+code owns the schema, don't back-fill the model from migrations or schema files: add a column only
+when a rule or relationship depends on it. Aim for about 120 lines of Markdown (the DBML has no cap
+but follows the same rule); when an update would grow past it, condense or replace rather than
+append. On a rerun, change only the sections whose decisions changed; don't re-describe the code.
+
 ## Outputs
 
 - **Relational**: `.specflow/docs/D03-common-data-model.dbml` — one file for the whole project.

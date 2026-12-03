@@ -362,7 +362,7 @@ export const skills: Skill[] = [
   {
     slug: 'specflow-setup',
     label: 'specflow-setup',
-    purpose: 'Configure SpecFlow for Claude Code, GitHub Copilot CLI, OpenCode, and Codex CLI: the full skill catalog, the five worker agents, and confirmed per-role model routing, checked against current official documentation.',
+    purpose: 'Set up a project: choose the backlog tracker (local or GitHub), write .specflow/AGENTS.md, optionally pin a model per worker role, and install the five workers for Codex, Copilot CLI, or OpenCode.',
     whenToUse: 'Use it right after installing the skills — and again to repair or update the configuration — before running your first feature.',
     tier: 'bonus',
     category: 'Bonus Skills',

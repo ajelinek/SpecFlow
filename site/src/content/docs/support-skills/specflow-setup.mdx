@@ -1,6 +1,6 @@
 ---
 title: SpecFlow Setup
-description: Configure SpecFlow for Claude Code, GitHub Copilot CLI, OpenCode, and Codex CLI — the skill catalog, the five worker agents, and per-role model routing.
+description: Set up SpecFlow in a project — where the backlog lives, the .specflow/AGENTS.md guide, optional per-role worker models, and the worker agents for non-Claude tools.
 sidebar:
   order: 1
 ---
@@ -10,60 +10,43 @@ import PromptBlock from '../../../components/PromptBlock.astro';
 
 ## What this skill is for
 
-`specflow-setup` configures SpecFlow in the coding tools you actually use: **Claude Code, GitHub Copilot CLI, OpenCode, and Codex CLI** (one, several, or all four). It is the recommended step after `npx skills add` or a Codex plugin install, and it replaces hand-copying agent files. With the Claude Code plugin it is optional: run it to pin a model per worker role.
+`specflow-setup` prepares a repository for SpecFlow. Run it once per project, and again when you want to change one of its choices. It does four things:
 
-It delivers configuration, not a new installer:
+1. **Backlog tracker** — keep features and defects in local files (`local`, the default) or in GitHub issues (`github`). Choosing GitHub checks `gh`, creates the labels and issue templates, and can import an existing local backlog.
+2. **`.specflow/AGENTS.md`** — writes the standard guide: feature isolation and the rule that implementation work never edits the design docs. It also offers a one-line pointer to it in root `CLAUDE.md` or `AGENTS.md` so agents actually find it.
+3. **Worker models (optional)** — pin a model and effort for any of `coder`, `reviewer`, `validator`, `designer`, and `decider`. Unpinned roles use your session model.
+4. **Workers for Codex, Copilot CLI, or OpenCode** — those installs carry the skills but not the workers, so setup writes the five agents in each tool's format.
 
-- The full SpecFlow skill catalog, discovered from the source revision rather than a fixed list
-- The five worker agents — `coder`, `validator`, `designer`, `reviewer`, and `decider` — translated from their real contracts
-- Model routing confirmed with you for each role on each selected tool, including reasoning effort where the tool supports it
-- The smallest runtime settings or instruction adapters each tool needs
-
-<Callout tone="tip" title="It checks current documentation on every run">
-  Each tool handles skills, agents, and models differently, and those details change. Setup reads the current official documentation against your installed tool versions every time. If it cannot reach the docs it pauses before writing anything instead of relying on cached guidance.
+<Callout tone="tip" title="With the Claude Code plugin there is little to do">
+  The plugin already installs every skill and all five workers. Setup only asks the tracker question, writes `.specflow/AGENTS.md`, and offers model pins.
 </Callout>
 
-## When to use it
+## How model pins work with the plugin
 
-- Right after a skills or Codex plugin install, before your first feature
-- When you add another coding tool to a project you already set up
-- When agents, models, or tool settings are stale or broken after a tool upgrade
-- When you want to change which model a worker role uses
+Plugin agent files can't be edited per project, so pins live in `.specflow/specflow.json`:
+
+```json
+{ "models": { "validator": { "model": "haiku", "effort": "low" } } }
+```
+
+Every SpecFlow skill that dispatches a worker reads this file and passes the role's `model` and `effort` with the dispatch. The plugin's files stay untouched, plugin updates keep working, and committing the file shares the choice with your team. On Claude Code, `model` is an alias: `opus`, `sonnet`, `haiku`, or `fable`. On Codex, Copilot CLI, and OpenCode the model goes into the installed worker file instead.
 
 ## When NOT to use it
 
-- To install the coding applications themselves — setup configures SpecFlow files, and a missing CLI is reported as blocked
-- To manage provider credentials or API keys
+- To install coding tools, manage credentials, or change tool settings and permissions
 - To run a feature workflow — setup never starts one
-
-## What it asks you
-
-Setup runs in your main, interactive session and only asks what it cannot decide:
-
-1. **Scope** — project-local or user-wide, every time you run it (project-local is recommended)
-2. **Target tools** — it detects what is installed and asks you to confirm
-3. **Model per role** — a recommendation for each of the five workers on each tool, for you to confirm or change
-4. **Conflicts** — anything that would overwrite your customizations or change shared configuration
-5. **Live tests** — whether to run short live checks, which may consume model tokens
-
-You do not review or approve a setup plan. The result is a short report of what changed, what was verified, and anything blocked.
 
 ## What it preserves
 
-- Existing settings, customizations, managed restrictions, and symlink targets are left alone
-- No permission bypasses, blanket shell grants, or new credentials
+- It writes project files only, and asks before changing a file you customized
 - A rerun with nothing to change makes no edits
-- SpecFlow's behavior rules stay intact across tools: independent reviews, tests-first work, bounded repair loops, and feature isolation
-
-<Callout tone="bonus" title="User-wide setup does not touch your project">
-  A user-wide run installs shared skills, workers, and eligible user settings. Initializing the current project's `.specflow/` guidance is a separate question, asked afterward.
-</Callout>
+- It never commits; an import's deletions wait for your commit
 
 ## Common prompts
 
 <PromptBlock title="Prompt" text={`Run specflow-setup.`} />
 
-<PromptBlock title="Prompt" text={`Run specflow-setup for OpenCode and Codex CLI.`} />
+<PromptBlock title="Prompt" text={`Run specflow-setup and pin the validator to haiku.`} />
 
 ## What usually comes next
 
@@ -71,6 +54,4 @@ Your first feature. Start with the minimal path in [Getting Started](../../getti
 
 ## Relationship to Custom Agents
 
-On Claude Code, the plugin already installs the five workers as `specflow:coder` and so on. To pin a different model for one role, setup adds a bare-named copy such as `.claude/agents/coder.md`, which takes precedence over the plugin's agent.
-
-The [Custom Agents](../../getting-started/custom-agents/) page documents the manual alternative: a shell installer that copies the Claude-format agent files. It does not configure models, other tools, or settings. Use `specflow-setup` unless you specifically want a plain file copy.
+The [Custom Agents](../../getting-started/custom-agents/) page covers copying the Claude-format agent files by hand. A bare-named copy such as `.claude/agents/coder.md` overrides the plugin's worker, which is useful when you want to change a contract, but the copy stops following plugin updates. To change only a model, use `models` in `.specflow/specflow.json`.

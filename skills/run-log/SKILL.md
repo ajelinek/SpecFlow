@@ -140,6 +140,12 @@ rg '"status":"blocked"' "$ROOT"/*/events.jsonl
    mean the installed agent for that role: a bare-named agent (`coder`) when one exists, since that
    is a user or project copy, otherwise the plugin's `specflow:coder`. Skill names work the same way
    (`run-log` or `specflow:run-log`). The log's `role` field keeps the bare role name.
+   **Worker models.** Read `jq -c '.models // {}' .specflow/specflow.json` once per run (missing
+   file: `{}`). When `models.<role>` exists and your subagent tool takes a model override (Claude
+   Code's Agent tool: `model`, `effort`), pass its `model` and `effort` on every dispatch of that
+   role, parallel ones included; that is the user's configured choice for the role. A role without
+   an entry, or a tool without the override, uses the agent file's own setting (the plugin's
+   workers inherit the session model). Workers never pass models; nested skills read the same file.
 4. **Collect.** Read the result line (`re` = the ID); use only that, not the worker's reply text.
    For a worker without shell access or without the protocol (designer, `@explore`, general agents),
    paste the dispatch line, its pinned brief line, and the result lines named in `in` into the

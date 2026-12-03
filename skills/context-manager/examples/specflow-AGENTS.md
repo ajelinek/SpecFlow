@@ -22,10 +22,16 @@ D11 exploratory defects. Do not create a second index merely to route reads.
 
 Docs own governing decisions and active requirements; code/schema/config own current implementation.
 Tests check intended behavior; historical feature plans/mockups are snapshots, not global rules.
-Do not synchronize documents for every code change. Update only a relied-on governing decision,
-active requirement, command, or reference invalidated by an approved change; keep the correction
-narrow or record an explicit approved exception. Resolve conflicts rather than treating code drift
-as approval. Preserve lifecycle/status updates and audit records required by the running workflow.
+
+**Docs stay high level, and implementation does not edit them.** Do not synchronize documents for
+every code change: D01-D08 record decisions, not inventories, so most changes leave them correct.
+Implementation, test, cleanup, and defect work (`301`, `302`, `401`, `402`, `502`, `900`, `901`, and
+their workers) never edits D01-D08 or `context/`. When an approved change contradicts a documented
+decision, finish the work and list a **doc drift** note in the final report (doc, section, what
+changed); the user decides whether to rerun the owning `1xx` skill. A conflict found before coding is
+a question for the user, not a doc edit. Only a `1xx` skill run or an explicit user request changes
+these docs. Backlog records (D10, D11, feature folders or issues) change only through the `tracker`
+operations the running workflow names.
 
 ## Feature Isolation Rule
 

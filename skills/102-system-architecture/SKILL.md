@@ -15,6 +15,12 @@ Record the system shape, major components, technology decisions, and testing app
 skimmable reference. Include only what the project needs; backend, frontend, and data detail belong
 in D03-D05.
 
+**Altitude.** D02 records the decisions a feature must follow, not what the code already says. Leave
+out package or version lists beyond the major choice, config values, environment variables, file
+layouts, and component internals (D03-D05 own those). Aim for about 80 lines; when an update would
+grow past it, condense or replace rather than append. On a rerun, change only the sections whose
+decisions changed; don't re-describe the code.
+
 **Output path**: `.specflow/docs/D02-system-architecture.md`
 
 ---

@@ -3,6 +3,31 @@
 SpecFlow follows semantic versioning. The version lives in `.claude-plugin/plugin.json`; bump it
 and add an entry here for every release, so plugin installs update only when it changes.
 
+## 0.2.0 — 2026-12-03
+
+### Added
+
+- Per-role worker models in `.specflow/specflow.json` (`"models": {"validator": {"model": "haiku",
+  "effort": "low"}}`). On Claude Code, every orchestrating skill passes the role's `model` and
+  `effort` at dispatch (`run-log`), so the plugin's agent files stay untouched and plugin updates keep
+  working. Unpinned roles inherit the session model.
+- **Doc drift** notes: when an approved change contradicts D01-D08, implementation reports it in its
+  final summary (`301`, `901`, `coder`) instead of editing the doc.
+- An **Altitude** rule in `102`-`107`: decisions only, an explicit leave-out list, a rough length
+  cap, and reruns that touch only the sections whose decisions changed.
+
+### Changed
+
+- `specflow-setup` now does only what a project needs: the backlog tracker (local or GitHub, with
+  import), `.specflow/AGENTS.md` plus an optional pointer in root `CLAUDE.md`/`AGENTS.md`, optional
+  model pins, and the five workers for Codex, Copilot CLI, or OpenCode. It no longer asks
+  project-local or user-wide (it is always project), refreshes official docs, plans routing and
+  depth, or runs live tests. Per-tool references collapse into `references/workers.md`.
+- `.specflow/AGENTS.md`: implementation, test, cleanup, and defect work never edits D01-D08 or
+  `context/`; only a `1xx` run or an explicit user request does. Existing projects keep their file;
+  rerun `specflow-setup` to add the new section.
+- Tracker `import` merges into `.specflow/specflow.json` instead of overwriting it.
+
 ## 0.1.0 — 2026-12-03
 
 First versioned release. Earlier installs tracked the latest commit.

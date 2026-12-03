@@ -24,6 +24,12 @@ and unresolved checks. D08 applies these decisions to an individual page.
 `106` and `107` are independently optional and can run in either order. Use existing context when
 sufficient; missing upstream documents are not a reason to generate the whole planning series.
 
+**Altitude.** D06 records the decisions a feature must follow, not what the code already says. Leave
+out full token files copied from code, per-component style specs, and per-page layouts (D08); record
+the palette and scale decisions, not every value. Aim for about 80 lines; when an update would grow
+past it, condense or replace rather than append. On a rerun, change only the sections whose
+decisions changed; don't re-describe the code.
+
 **Output path**: `.specflow/docs/D06-ui-design.md`
 
 ---

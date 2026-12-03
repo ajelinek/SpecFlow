@@ -40,14 +40,14 @@ It separates feature intent, expected behavior, implementation, and cleanup, and
 <details>
 <summary>Does the install include the worker agents?</summary>
 
-The Claude Code plugin does: it installs all five as `specflow:coder`, `specflow:reviewer`, and so on. The Codex plugin and `npx skills add` install the skills only. For those, run `specflow-setup` afterward to configure the worker agents and models, or copy the agent files by hand with [Custom Agents](../getting-started/custom-agents/).
+The Claude Code plugin does: it installs all five as `specflow:coder`, `specflow:reviewer`, and so on. The Codex plugin and `npx skills add` install the skills only. For those, run `specflow-setup` afterward to install the worker agents, or copy the agent files by hand with [Custom Agents](../getting-started/custom-agents/).
 
 </details>
 
 <details>
 <summary>Which coding tools does `specflow-setup` support?</summary>
 
-Claude Code, GitHub Copilot CLI, OpenCode, and Codex CLI — one or several. It configures SpecFlow files only; it does not install the tools or manage credentials. See [SpecFlow Setup](../support-skills/specflow-setup/).
+It sets up a project for any of Claude Code, GitHub Copilot CLI, OpenCode, and Codex CLI. On Claude Code (plugin) it chooses the backlog tracker, writes `.specflow/AGENTS.md`, and offers model pins; for the other three it also installs the five workers. It writes project files only. See [SpecFlow Setup](../support-skills/specflow-setup/).
 
 </details>
 

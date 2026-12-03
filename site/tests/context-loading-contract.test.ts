@@ -1,5 +1,5 @@
 /** Static instruction contracts; runtime context use requires separate evaluation. */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
 
@@ -35,6 +35,8 @@ it('context guidance routes reads without creating a new index or triggering doc
   expect(content).toMatch(/specific.*decision.*question/i);
   expect(content).toMatch(/governing decision.*active requirement/i);
   expect(content).toMatch(/not.*synchronize.*every.*code change/i);
+  expect(content).toMatch(/never edits D01-D08/);
+  expect(content).toMatch(/doc drift/);
   expect(content).toMatch(/Feature Isolation Rule/);
   expect(content).toMatch(/Do not.*different feature's folder/);
   expect(content).not.toContain('docs/index.md');
@@ -50,13 +52,30 @@ it('feature design and test-only context loading no longer require an upstream d
   expect(tests).toMatch(/does not require upstream doc synchronization/);
 });
 
-it('runtime setup keeps standards scoped while preserving independent workers and required skill loading', () => {
+it('setup covers only tracker, .specflow guidance, model pins, and non-Claude workers', () => {
   const setup = read('skills/specflow-setup/SKILL.md');
-  const routing = read('skills/specflow-setup/references/execution-intent.md');
-  const verification = read('skills/specflow-setup/references/verification.md');
-  expect(setup).toMatch(/per-task standards scoped.*not preload the entire installed skills catalog/);
-  expect(routing).toMatch(/worker's own context.*applicable rules\/sections and original references/);
-  expect(routing).toMatch(/Honor higher-priority skill-loading requirements/);
-  expect(routing).toMatch(/not preload every matching skill/);
-  expect(verification).toMatch(/Worker packets.*not blanket catalog preloads/);
+  const workers = read('skills/specflow-setup/references/workers.md');
+  expect(readdirSync(resolve(ROOT, 'skills/specflow-setup/references'))).toEqual(['workers.md']);
+  expect(setup).toMatch(/Backlog tracker.*`local` or `github`/);
+  expect(setup).toMatch(/context-manager.*initialize/);
+  expect(setup).toMatch(/"models"/);
+  expect(setup).not.toMatch(/user-wide/);
+  expect(workers).toMatch(/full body/);
+  expect(workers).toMatch(/Codex CLI.*Copilot CLI.*OpenCode/);
+});
+
+it('orchestrators pass configured worker models at dispatch', () => {
+  const runLog = read('skills/run-log/SKILL.md');
+  expect(runLog).toMatch(/\.models \/\/ \{\}.*specflow\.json/);
+  expect(runLog).toMatch(/pass its `model` and `effort` on every dispatch of that role/);
+});
+
+it('implementation work reports doc drift instead of editing design docs', () => {
+  expect(read('agents/coder.md')).toMatch(/Never edit project design docs.*doc drift/);
+  expect(read('skills/301-spec-implementation/SKILL.md')).toMatch(/doc drift/);
+  expect(read('skills/901-feature-loop/SKILL.md')).toMatch(/doc drift/);
+  for (const id of ['102-system-architecture', '103-common-data-model', '104-backend-architecture',
+    '105-frontend-architecture', '106-ui-design', '107-ui-experience']) {
+    expect(read(`skills/${id}/SKILL.md`), id).toMatch(/\*\*Altitude\.\*\*.*Leave out.*change only the sections whose decisions changed/);
+  }
 });
