@@ -10,8 +10,8 @@
 > entry to `Fixed` or `Won't Fix` once a downstream fix lands) are expected and preserved — a later
 > run only touches an entry it directly matches again.
 >
-> New DEF-### entries may only be created by a `501` run. `502` (via `402-test-correction`) may
-> append a triage note and update status on an existing entry once it's investigated; manual fixes
+> New DEF-### entries may only be created by a `501` run. `502` may append `402-test-correction`'s
+> triage note and update status on an existing entry once it's investigated; manual fixes
 > may do the same, but nothing but `501` fabricates a new id.
 >
 > Once **Resolved Defects** grows large, run `502` in compact-only mode ("502 compact") to compact

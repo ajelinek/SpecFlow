@@ -26,8 +26,8 @@ including acceptance. Every worker call is a fresh context coordinated
 through the `run-log` skill. No automatic designer, explorer,
 independent pre-implementation design reviews, or second review/refinement coder.
 
-**Output:** Updated source and test files with scoped check evidence. An existing `overview.md`
-becomes `implementing` at start. Partial scope reports scope complete, not feature done. Only explicit
+**Output:** Updated source and test files with scoped check evidence. An existing feature becomes
+In Progress at start (the `tracker` skill's `set-status`: `implementing` in local mode). Partial scope reports scope complete, not feature done. Only explicit
 whole-feature delivery may mark it `done` after acceptance, unless the caller reserves completion.
 The brief, check plan, phase state, and worker results live in the run log (see Execution Boundary),
 not in repo artifacts, unless persistence is requested.
@@ -36,9 +36,9 @@ not in repo artifacts, unless persistence is requested.
 
 ## Required Inputs
 
-1. **Change request or spec reference** — a `.feature` path, scenario title, design/plan reference,
-   or plain-language request.
-2. **Scope** — for a `.feature` file, exactly one of: a single `@TS###`, a single `TSM###`, or the
+1. **Change request or spec reference** — a `.feature` path or feature ID with scenarios, scenario
+   title, design/plan reference, or plain-language request.
+2. **Scope** — for a feature's scenarios, exactly one of: a single `@TS###`, a single `TSM###`, or the
    full file. Otherwise derive a working scenario set from the request.
 3. **Workflow fit** — substantial features or implementation chunks, not small fixes, one-file
    maintenance, or isolated cleanup.
@@ -120,7 +120,8 @@ several docs at once, don't re-read files already in context, and keep raw test 
 
 ## Phase 0 - Ground Scope and Reuse
 
-- [ ] **Resolve scope and context.** Read existing `overview.md` and `specs.feature` when present.
+- [ ] **Resolve scope and context.** Load `tracker` and read the feature's overview and scenarios
+      (`get`) when present.
       No new `F-ID`, folder, or artifact is required for an inline request. Use `201`/`202` guidance
       inline for missing context, not their artifact-writing workflows. Existing selected scenarios
       need no coverage classification. When synthesizing or materially revising scenarios, use the
@@ -141,7 +142,8 @@ several docs at once, don't re-read files already in context, and keep raw test 
       new responsibility-bearing code, name the candidate it cannot reuse and why. No copy-and-tweak
       twins; generalize the existing owner where appropriate without speculative abstraction.
 
-- [ ] **Set status.** Set an existing `overview.md` to `status: implementing`. A prior `done` value
+- [ ] **Set status.** Set an existing feature to In Progress with the tracker's `set-status`
+      (unless the caller already did). A prior `done` value
       does not prove this run's scope complete. Record the starting commit and any already-dirty paths
       (brief `base` and `pre-existing:`) so this assignment's changes stay distinguishable from
       pre-existing edits. Never overwrite unrelated work.
@@ -156,7 +158,9 @@ several docs at once, don't re-read files already in context, and keep raw test 
     transitions, scenario → source changes → observable tests, applicable standards/UI constraints,
     resolved assumptions, and remaining questions. For an inline request without a spec file,
     include the complete synthesized scenarios;
-  - `refs`: pointers to the selected scenarios and governing doc sections;
+  - `refs`: pointers to the selected scenarios and governing doc sections. In GitHub tracker mode the
+    scenarios and overview live in an issue, not the repo, so put the selected scenarios' Gherkin and
+    the overview sections the work needs into `design` as text; workers never read the issue;
   - `owners`: existing owners and reuse candidates with the chosen action and reason, and concrete
     justifications for any new file/export/abstraction;
   - `rules`: edit boundaries, invariants, applicable failure/security/concurrency/compatibility
@@ -294,8 +298,9 @@ still apply. Targeted checks never replace broader acceptance gates owned by the
       when warranted. Stop and return a substantive blocker if repairs don't converge; no new caps.
 
 - [ ] **Close scope honestly.** Recommend human review for high-impact architecture, public interfaces,
-      or data/security boundaries. Mark an existing overview `done` only for explicit whole-feature
-      delivery after all gates pass; partial scope stays `implementing`. If the caller reserves
+      or data/security boundaries. Set an existing feature Done (tracker `set-status`) only for explicit
+      whole-feature delivery after all gates pass; in GitHub mode, tick each delivered scenario
+      first. Partial scope stays `implementing`. If the caller reserves
       whole-feature completion, leave status `implementing` and report scope complete to the caller.
 
 - [ ] **Summarize.** Append a final `state` for this scope (`done` or `blocked`), plus a `run` state

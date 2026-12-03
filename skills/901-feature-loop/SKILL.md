@@ -19,7 +19,7 @@ Path) → per-scenario `301` grouped by `TSM#` module → aggregate cleanup and 
 Check → optional expanded-coverage round of the same shape → base sync → whole-feature review → final
 Green Check → merge.
 
-Each `@TS###` gets its own `301` pass and `specs.feature` status-tag update, but the module is the
+Each `@TS###` gets its own `301` pass and scenario tick, but the module is the
 unit that gets a Module Check and a commit. Every design/spec artifact and aggregate cleanup pass gets
 a Feedback Pass (`900-feedback-loop`, under tighter caps than its default) before the run advances.
 Every stage lands its own commit.
@@ -34,17 +34,17 @@ scope complete and leave the overview `implementing` until Step 22.
 explicitly resolved through the decider) and a passing final Green Check on the same code, with the
 base branch already synced in. Review limits bound deliberation, not forward progress.
 
-**Output**: Project source/test files; `.specflow/features/<fid>-<feature-slug>/` artifacts; this
-feature's `.specflow/docs/D10-feature-overview.md` entry when tracked there; a feature branch with
-commits, merged back; and `implementation-log.jsonl` in the feature folder (see **Implementation
-Log**).
+**Output**: Project source/test files; the feature's overview, scenarios and status, through the
+`tracker` skill (`.specflow/features/<fid>-<feature-slug>/` and its D10 entry in local mode, the
+feature issue in GitHub mode); a feature branch with commits, merged back; and
+`implementation-log.jsonl` in the run directory (see **Implementation Log**).
 
 ---
 
 ## Required Inputs
 
-1. **Feature identity** — a name and/or `F-ID`, resolved as `201` does (existing `D10` entry, or an
-   explicit new `F-ID`). Don't create the branch before it resolves (Step 3).
+1. **Feature identity** — a name and/or `F-ID`, resolved as `201` does (an existing backlog entry,
+   or an explicit new `F-ID`). Don't create the branch before it resolves (Step 3).
 2. **Round 2 coverage** — `none`, `balanced`, or `comprehensive`; default `balanced`, stated in the
    final summary. Round 1 is always Happy Path Only and always runs.
 3. **Workflow fit** — a whole feature justifying full BDD rigor and branch-level traceability. For an
@@ -70,8 +70,13 @@ Log**).
   safely is a substantive blocker, distinct from reviewer disagreement or budget exhaustion.
 - All git operations (branch, commit, merge) run here via Bash, never in a subagent. Never push to a
   remote. Merges are always `--no-ff`; the feature branch is kept afterward.
-- One commit per top-level step, skipped only when a step changed no files. Its log lines are staged
-  in that same commit, never a separate one.
+- One commit per top-level step, skipped only when a step changed no repo files (in GitHub tracker
+  mode the design and spec steps change only the issue, so they have no commit).
+- **Backlog:** load `tracker` at Step 3; every overview, scenario, tick and status change goes
+  through it. Write each step's progress to `implementation-log.jsonl` first, then to the backlog. In
+  GitHub mode, a failed issue write ends the run at that step: append `terminal` with the `gh` error,
+  keep every commit, and return a terminal report so the run resumes once the write works. Never
+  carry on with the issue out of step with the log.
 - Keep working state to feature identity, branch name, base branch, and current stage. The commit
   ledger, consults, gate results, and Feedback Pass counts live in `implementation-log.jsonl` — read
   it back rather than carrying transcripts or re-deriving from memory.
@@ -79,8 +84,8 @@ Log**).
   `<date>-901-<fid>-<slug>`. It is the one coordination log for the whole run: every called skill
   (`201`, `202`, `301`, `302`, `401`, `402`, `900`) receives its path and writes its briefs,
   dispatches, and results there; none creates its own. Every subagent is a fresh context with its
-  own `dispatch`; never resume a subagent session. The run log is scratch coordination; the durable
-  record stays `implementation-log.jsonl`.
+  own `dispatch`; never resume a subagent session. The run log is scratch coordination; the run's
+  ledger stays `implementation-log.jsonl` beside it.
 - **Model routing:** mechanical work runs on cheaper pinned models — `@validator` (haiku, pinned in
   its definition; call it plainly), `@coder` (sonnet, as configured), and the Feedback Pass Apply-Fix
   role (`sonnet`). Honor approved installed model mappings on other hosts. Judgment-heavy
@@ -97,15 +102,20 @@ artifact). Here there is no human and no room for their full context, so run eac
 
 - the resolved feature identity (`F-ID`, name, slug, folder path) — the skill must never re-resolve it
 - the skill and its arguments (for `202`, this round's coverage level)
-- an instruction to run the real skill, follow its own steps and quality checks, and write its
-  artifact to disk
+- an instruction to run the real skill and follow its own steps and quality checks. Local mode:
+  write its artifact to disk. GitHub mode: write nothing to the issue and set no status; return the
+  finished section text instead, as Apply-Fix does
 - an instruction to make no git commits
-- what to return: the artifact path, a short summary, and any blocking question, unanswered
+- what to return: the artifact path (local) or the section text (GitHub), a short summary, and any
+  blocking question, unanswered
 
-Append a `dispatch` before the call and record the reply yourself as its `result` (`out`: path and
-one-line summary; `asks`: blocking questions).
+Append a `dispatch` before the call and record the reply yourself as its `result` (`out`: path or
+issue section and one-line summary; `asks`: blocking questions). In GitHub mode, log the step's
+progress, then write the returned text with the tracker's `update-body` (and, for `201`,
+`set-status <fid> "In Progress"`).
 
-Read the artifact back from disk when a later step needs it. `302`, `401`, and `402` run in their own
+Read the artifact back with the tracker's `get` when a later step needs it, and pass workers its
+text in their brief, not a path. `302`, `401`, and `402` run in their own
 fresh subagents where supported: pass the run-log path and a dispatch ID; the subagent runs the
 skill against that log (its workers' dispatches included) and appends its own result. Execute `301`
 in this context, as `301` requires (no driver subagent), passing it the run-log path, resolved scope,
@@ -213,7 +223,9 @@ One `900-feedback-loop` cycle — Review by `@reviewer`, Apply-Fix by `general-p
 `sonnet` — then a commit if anything changed. Two flavors; the per-module build cycles never get one.
 
 - **Artifact refine** (Steps 7, 9, 15): `@reviewer` judges the artifact against its producing skill's
-  quality checks; Apply-Fix edits the file directly. Cap **1**.
+  quality checks; Apply-Fix edits the file directly. In GitHub mode the artifact is an issue section:
+  both briefs carry its text, Apply-Fix returns the revised section in its result, and `901` writes
+  it with `update-body`. Cap **1**.
 - **Aggregate cleanup** (Steps 11, 12, 17, 18): `@reviewer` judges the round's diff for
   cross-scenario issues — duplication, inconsistent patterns, dead code. Apply-Fix runs a real
   `401-cleanup` invocation scoped to that diff and driven by the review, so `401`'s
@@ -229,8 +241,8 @@ then continue. The Feature Review receives every outstanding item and its dispos
 The whole-feature completion gate, run once at Step 20 on the synced feature branch. One
 `900-feedback-loop` cycle — Review by `@reviewer`, Apply-Fix by `@coder` — cap **2**.
 
-- **Scope**: the entire feature-branch diff against the base, `overview.md`, every scenario in
-  `specs.feature`, and every outstanding Feedback Pass item and disposition from the log. Honor
+- **Scope**: the entire feature-branch diff against the base, the overview, every scenario (their
+  text in the brief, from the tracker), and every outstanding Feedback Pass item and disposition from the log. Honor
   existing evidence-backed rejections and non-blocking deferrals; reopen only on new material evidence.
 - **Blocking criteria**: every acceptance criterion and In Scope item is met; every scenario is
   implemented and covered by a test asserting its outcome; no correctness, security, or regression
@@ -255,8 +267,9 @@ affected review evidence/resolution before completion, without resetting an exha
 
 ## Implementation Log
 
-`.specflow/features/<fid>-<feature-slug>/implementation-log.jsonl` — the run's durable resume state
-and audit trail. JSON Lines, **append-only, never rewritten in place** (an append can't corrupt prior
+`$RUN/implementation-log.jsonl`, in the `901` run directory beside `events.jsonl` (see `run-log`),
+never committed — the run's resume state and audit trail. The OS may clear it (a reboot); Step 3
+then treats the run as having no log. JSON Lines, **append-only, never rewritten in place** (an append can't corrupt prior
 entries). Each line has a `type` and `ts` (ISO 8601):
 
 - **`run_init`** — Step 4, once. Fields: `fid`, `feature`, `branch`, `base_branch`, `round_2_coverage`.
@@ -284,8 +297,8 @@ entries). Each line has a `type` and `ts` (ISO 8601):
   Fields: `step`, `reason`.
 - **`run_complete`** — Step 24, once. Fields: `step: 24`, `prev_commit` (the merge commit).
 
-- **Initialize** at Step 4 after the branch exists: create the feature folder if needed and append
-  `run_init`; skip if the file already exists from a resumed run.
+- **Initialize** at Step 4 after the branch exists: append `run_init`; skip if the file already
+  exists from a resumed run.
 - **On resume**: read backward for the last `step_complete`, `scenario_complete`, or `resume` line to
   get the current step/phase, and check for unresolved `terminal` lines — don't guess — then append a
   `resume` line. A resume line alone never clears a terminal; a cap-only terminal is superseded only
@@ -327,26 +340,31 @@ entries). Each line has a `type` and `ts` (ISO 8601):
       no feature work has started. Don't create the branch or begin Phase 1 until it's green. Skip on
       resume: the baseline was established when the run started, and later gates cover resumed work.
 
-- [ ] **Step 3: Resolve feature identity** per `201`'s rule (check `D10` for an `F-ID`). Inspect any
-      existing feature `implementation-log.jsonl` before interpreting `overview.md` `status: done`
-      as a completed feature or considering a new `F-ID`:
+- [ ] **Step 3: Resolve feature identity** per `201`'s rule (tracker `get`/`list` for an `F-ID`).
+      Inspect the `implementation-log.jsonl` of the newest earlier `*-901-<fid>-*` run directory
+      (never this run's own, created at Step 1), if any, before interpreting a Done status as a
+      completed feature or considering a new `F-ID`. When the run resumes that ledger, switch `RUN`
+      and `LOG` to its directory so every later line lands in the same ledger:
       - A prior cap-only terminal routes through Review-Limit Resolution, including a stopped `301`
         or Feature Review. A substantive blocker overrides stale overview status: report it and
         leave the branch unmerged unless evidence shows it is fixed. Never use a new `F-ID` to reset
         a review budget.
       - An incomplete ledger (no `run_complete` for this run, including pending stages) overrides
-        `status: done` for routing. Keep the existing `F-ID`; consult — resume from its last
+        a Done status for routing. Keep the existing `F-ID`; consult — resume from its last
         recorded step, or restart from Phase 1; default: resume. Follow the Implementation Log resume
         protocol and append a `resume` line. Consumed repair rounds are carried forward, not reset by
         a restart or branch change; unrecoverable repair history counts as an exhausted review budget.
 
       Apply the remaining cases only when no pending or unresolved terminal ledger state exists:
-      - No entry → consult — assign the next `F-ID` and add the `D10` entry now, or treat the name as
-        a near-match of an existing entry; default: assign new.
-      - `overview.md` has `status: done` → consult — new run under a new `F-ID` for follow-on work, or
+      - No entry → consult — assign the next `F-ID` and add it to the backlog now (tracker
+        `create`), or treat the name as a near-match of an existing entry; default: assign new.
+      - A parent feature (it has sub-features) → it isn't built directly; run its first
+        sub-feature that isn't Done instead, in ID order, and say so in the summary.
+      - The feature is Done → consult — new run under a new `F-ID` for follow-on work, or
         end with a terminal report; default: new run.
-      - `status: implementing` without the log → consult — restart from Phase 1, or infer a resume
-        point from the branch's commits; default: restart (no trustworthy resume state).
+      - In Progress without the log → consult — restart from Phase 1, or infer a resume point from
+        the branch's commits and the ticked scenarios; default: restart (no trustworthy resume
+        state).
 
 - [ ] **Step 4: Create the feature branch.** Record the current branch as base; create and check out
       `feature/<fid>-<feature-slug>`. If it exists, consult — check it out and resume, or create a
@@ -374,14 +392,15 @@ entries). Each line has a `type` and `ts` (ISO 8601):
 - [ ] **Step 10: Build each happy-path module.** For each `TSM#` in order:
   1. For each `@TS###` in it, in order: run `301-spec-implementation` scoped to exactly that
      scenario as a chunk of this substantial feature, including its full design/review and tests-first
-     discipline. On success only, set its tag in `specs.feature` to `@status_done` and append
-     `scenario_complete`. A `review_limit` result first goes through Review-Limit Resolution, then
+     discipline. On success only, append `scenario_complete`, then tick it with the tracker (`tick`:
+     the `@status_done` tag locally, its checkbox in GitHub mode). A `review_limit` result first
+     goes through Review-Limit Resolution, then
      resumes `301` at its pending phase with the explicit decision and original budget.
   2. Run one Module Check with the per-module fallback; regressions are repaired on the spot.
   3. Commit once for the module: `test cycle: <TSM###> implement + status`.
 
   No per-module cleanup — Steps 11/12 (and 17/18) clean in aggregate. Never start the next module
-  until the current one is fully built, every tag updated (none left `@status_pending`), Module Check
+  until the current one is fully built, every scenario ticked (none left pending), Module Check
   passed, and committed. A one-scenario module needs no special case.
 
 - [ ] **Step 11: Feedback Pass (aggregate cleanup) on round-1 source.** Round-1 source diff,
@@ -394,7 +413,9 @@ entries). Each line has a `type` and `ts` (ISO 8601):
 
 - [ ] **Step 13: Close Round 1 with a Green Check.** Failures here are mid-run regressions from
       Round 1. A red Round 1 ends the run here rather than building Round 2 on top of it. Commit if
-      changed: `green check: round-1 fixes`.
+      changed: `green check: round-1 fixes`. In GitHub mode, then save the scenarios section to
+      `$RUN/scenarios-round1.md` for Step 16 (only if that file doesn't exist yet, so a resume never
+      overwrites it with Round 2 text).
 
 ### Phase 3 - Round 2: Expanded Coverage (skip if round-2 coverage is `none`)
 
@@ -403,12 +424,12 @@ entries). Each line has a `type` and `ts` (ISO 8601):
 
 - [ ] **Step 15: Feedback Pass (artifact refine) on the updated specs.** As Step 9. Commit if changed.
 
-- [ ] **Step 16: Build each new or changed module.** First compare `specs.feature` against the Step 13
-      commit: any `@status_done` scenario whose steps, examples, or outcomes Steps 14–15 changed goes
-      back to `@status_pending`, keeping its `TS###`. Wording-only edits keep their status. Then, as
-      Step 10, build every module with a `@status_pending` scenario, running the inner `301` loop only
-      over those. Unchanged `@status_done` scenarios aren't rebuilt but stay in that module's Module
-      Check.
+- [ ] **Step 16: Build each new or changed module.** First compare the scenarios against Round 1's
+      (the Step 13 commit locally, `$RUN/scenarios-round1.md` in GitHub mode): any done scenario whose
+      steps, examples, or outcomes Steps 14–15 changed goes back to pending (untick it), keeping its
+      `TS###`. Wording-only edits keep their status. Then, as Step 10, build every module with a
+      pending scenario, running the inner `301` loop only over those. Unchanged done scenarios aren't
+      rebuilt but stay in that module's Module Check.
 
 - [ ] **Step 17: Feedback Pass (aggregate cleanup) on final source** — the entire feature branch
       diff. The last round to run (round 2 here, or round 1 at Steps 11/12 when round 2 is `none`)
@@ -422,8 +443,7 @@ entries). Each line has a `type` and `ts` (ISO 8601):
 ### Phase 4 - Finalize
 
 - [ ] **Step 19: Sync the base branch.** Merge the current base branch into the feature branch
-      (`git merge --no-ff --no-commit <base>`), record the base HEAD as the synced base, stage the
-      log line, and commit: `sync: merge <base> into feature/<fid>-<feature-slug>`. Nothing to commit
+      (`git merge --no-ff --no-commit <base>`), record the base HEAD as the synced base, and commit: `sync: merge <base> into feature/<fid>-<feature-slug>`. Nothing to commit
       when the base hasn't moved. On conflict, consult — resolve the hunks so both branches' intended
       behavior survives, or end with a terminal report naming the files; default: resolve. Steps
       20–21 then review and validate the combined result.
@@ -437,17 +457,18 @@ entries). Each line has a `type` and `ts` (ISO 8601):
       from Step 19; if it moved, return to Step 19 and rerun Steps 19–21. Only after Steps 20 and 21
       pass on the same code (Step 20 clean or decider-resolved, Step 21 green) — confirming the whole
       feature passes its required acceptance gates —
-      set `status: done` in `overview.md`, and 🟢 Done on the `D10` entry when D10 tracks this `F-ID`.
-      Scenario-scoped `301` successes cannot make this update. Commit:
-      `901: mark <feature-slug> done`.
+      local mode sets `status: done` in `overview.md`, and 🟢 Done on the `D10` entry when D10 tracks
+      this `F-ID`; commit: `901: mark <feature-slug> done`. GitHub mode changes nothing here: the issue
+      closes after Step 23's merge. Scenario-scoped `301` successes cannot make this update.
 
 - [ ] **Step 23: Merge back.** `git merge --no-ff feature/<fid>-<feature-slug>` into the base branch.
       The base is already in the feature branch, so the merge can't conflict and its tree is exactly
       the one Step 21 validated; no revalidation is needed. If git reports a conflict anyway, run
-      `git merge --abort` and end with a terminal report.
+      `git merge --abort` and end with a terminal report. GitHub mode: once merged, `set-status <fid>
+      Done` (closes the issue as completed).
 
-- [ ] **Step 24: Summarize.** Append `run_complete` and commit only the log on the base branch:
-      `901: run complete for <feature-slug>`. Build the report from the full log plus `git log`:
+- [ ] **Step 24: Summarize.** Append `run_complete` (nothing to commit: the log lives in the run
+      directory). Build the report from the full log plus `git log`:
       feature identity, branch, round-2 coverage used, the commit ledger, modules and scenarios per
       round, gate results and repair rounds, Feedback Pass iteration counts and outstanding items with
       how the Feature Review resolved them, actual reviewer verdicts, decider-selected approaches and

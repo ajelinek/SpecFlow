@@ -11,11 +11,15 @@ description: >
 For human-facing Markdown, prefer headings and labeled bullets; use tables only for compact comparisons.
 Keep required structured syntax unchanged.
 
-Produce a concise plan organizing work into thin vertical slices grouped under customer-facing
-**capabilities** — what to build and why, not how. Keep it scannable; if it reads like a spec, it's
+Produce a concise plan organizing work into thin vertical slices grouped by **domain** — what to
+build and why, not how. A domain is a stable area of the product or business, a noun (Customer,
+Targets, Events, Billing; in a plugin repo, each plugin). It lasts as long as the product does,
+usually maps to one module or package, and keeps gaining features. It is not an outcome or a user
+action: "Send an event reminder" is a feature, and it belongs to the domain it mostly changes. Keep it scannable; if it reads like a spec, it's
 too long.
 
-**Output path**: `.specflow/docs/D10-feature-overview.md`
+**Output**: the backlog, through the `tracker` skill — `.specflow/docs/D10-feature-overview.md` in
+local mode; `domain:<slug>` labels and feature issues (`create`) in GitHub mode. Load `tracker` first.
 
 ---
 
@@ -35,24 +39,33 @@ too long.
 - [ ] **Step 2: Load context.** D01, D02, and any D03/D07 context that helps define natural feature
   boundaries.
 
-- [ ] **Step 3: Identify capabilities.** Typically 3-7, each named in product language (not technical
-  layers), a coherent area of functionality, usually holding 3-8 features. Confirm the capability
-  names with the user before decomposing.
+- [ ] **Step 3: Identify domains.** The stable areas of the product, each a noun in product
+  language (not a technical layer such as "API" or "database"), usually matching how the code is
+  organized. Reuse existing domains before adding one; a new domain is for a genuinely new area, not
+  for a new batch of work. Give each a kebab-case slug and a one-sentence scope (at most 100
+  characters, so it fits a GitHub label description). Confirm new domain names with the user before
+  decomposing.
 
 - [ ] **Step 4: Decompose into thin vertical slices.** Prefer more small, reviewable features over
   fewer large ones. Each feature traverses the full stack, is one focused behavior, fits a focused
   iteration, and may be a partial user experience as long as it's a genuine vertical slice. Draft a
   short name, a one-sentence description, 3-6 product-level behavior bullets, and dependencies by
-  feature ID — real blockers only, not thematic relationships.
+  feature ID — real blockers only, not thematic relationships. Each feature belongs to exactly one
+  domain, the one it mostly changes. A feature too big for one focused iteration becomes a parent
+  feature: keep its description and bullets, and split it into sub-features, each a full slice with
+  its own ID and the parent recorded.
 
-- [ ] **Step 5: Assign IDs, status, and ordering.** Capability IDs `C001`, `C002`, …; globally unique
-  feature IDs `F001`, `F002`, … that are never reused; default status `🔵 To Do`. Order foundational
-  slices before dependents.
+- [ ] **Step 5: Assign IDs, status, and ordering.** Globally unique feature IDs `F001`, `F002`, …
+  that are never reused (the tracker's ID rule), sub-features included; default status To Do.
+  Domains have no ID or status: the slug is the name. Order foundational slices before dependents.
 
 - [ ] **Step 6: Quality check.** Each feature is a true vertical slice, not a layer task or chore;
-  bullets describe behavior, not implementation; dependencies are real and minimal; capabilities are
-  distinct; user-named priorities are represented.
+  bullets describe behavior, not implementation; dependencies are real and minimal; domains are
+  distinct nouns, not outcomes or layers; every feature has exactly one domain; user-named priorities are represented.
 
-- [ ] **Step 7: Write and summarize.** Use `./templates/T10 - Feature Overview.md`, then report
-  capability and feature counts, missing docs that may shift the list, good starting features, and
+- [ ] **Step 7: Write and summarize.** Local mode: use `./templates/T10 - Feature Overview.md`.
+  GitHub mode: the tracker's `create` for each new domain label, then each feature (description and
+  bullets as its `plan` section, its `domain:<slug>` label, a parent feature as its parent issue,
+  dependencies as blocked-by links); edit existing ones with `update-body`. Then report
+  domain and feature counts, missing docs that may shift the list, good starting features, and
   suggest `201-high-level-design` for the first one.

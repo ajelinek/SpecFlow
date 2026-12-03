@@ -14,10 +14,13 @@ argument-hint: "[DEF-### ...] | compact"
 For human-facing Markdown, prefer headings and labeled bullets; use tables only for compact comparisons.
 Keep required structured syntax unchanged.
 
-Work `.specflow/docs/D11-exploratory-defects.md` toward resolution. For each targeted **Active
+Work the defect backlog toward resolution, through the `tracker` skill:
+`.specflow/docs/D11-exploratory-defects.md` in local mode, bug issues in GitHub mode. Load `tracker`
+at Step 1. `502` makes every backlog update for an entry — notes, `402`'s triage note, status —
+in both modes; `402` only returns its note. For each targeted **Active
 Defects** entry, dispatch it to `402-test-correction` (which accepts a `DEF-###` as its failure
 anchor) to reproduce, classify, and fix when justified; apply the status mapping below; commit; move
-on. Finish by compacting **Resolved Defects**.
+on. In local mode, finish by compacting **Resolved Defects**.
 
 `502` never opens a browser, never invents a fix (all investigation and correction happens inside
 `402`), and never creates a `DEF-###` entry (only `501-browser-qa-analyst` does). D11's own header
@@ -32,7 +35,8 @@ Status mapping lives here rather than in `402` on purpose: `402` is also run dir
 failing tests with no D11 entry, so it stays unaware of D11's vocabulary and the rubric/judgment
 policy.
 
-**Output**: Corrected source/test files (via `402`, one commit per entry) and an updated D11 file.
+**Output**: Corrected source/test files (via `402`, one commit per entry) and an updated backlog
+(the D11 file, or the bug issues).
 
 ---
 
@@ -40,7 +44,8 @@ policy.
 
 - **Resolution** (default) — Steps 1-7.
 - **Compact-only** — "502 compact", "compact the defect backlog", or similar. No `402` calls and no
-  source/test edits; runs only **Compaction**, reformatting the D11 file.
+  source/test edits; runs only **Compaction**, reformatting the D11 file. Local mode only: in GitHub
+  mode closed issues already stay out of the way, so report that there is nothing to compact.
 
 ---
 
@@ -50,7 +55,7 @@ policy.
   `Critical`/`High` subset or a release batch. Default: every entry in **Active Defects** (`Open`,
   `In Progress`, `Reopened`).
 
-If D11 doesn't exist or has nothing to work, report that and stop.
+If the backlog doesn't exist or has nothing to work, report that and stop.
 
 ---
 
@@ -78,25 +83,29 @@ silently.
 
 ## Steps
 
-- [ ] **Step 1: Resolve targets.** Read D11. Given ids must currently be in **Active Defects** — flag
+- [ ] **Step 1: Resolve targets.** Read the backlog (tracker `list`/`get` for bugs). Given ids must
+  currently be active (`Open`, `In Progress`, `Reopened`) — flag
   and skip any that aren't. Otherwise target all Active entries.
 
 - [ ] **Step 2: Dispatch the next entry to `402`** — one at a time in ascending `DEF-###` order,
-  never concurrently, since fixes can touch overlapping files. Pass: failure anchor = this entry;
+  never concurrently, since fixes can touch overlapping files. Pass: failure anchor = this entry, its fields copied into the brief (402 never
+  reads the backlog);
   execution surface derived from its `Found on` flow (usually UI; mixed if the repro hits an API
   directly); decision boundary = test or source once classified (narrow it only if the entry implies
   a boundary). `402` builds its own change window. Let it run to completion, including its fix.
 
-- [ ] **Step 3: Apply the Status Mapping**, updating the entry's `Notes` and, when applicable,
-  `Rationale`.
+- [ ] **Step 3: Record and apply the Status Mapping.** Add `402`'s triage note to the entry (its
+  `Notes` locally, a `comment-bug` in GitHub mode), update `Rationale` when applicable
+  (`update-bug`), then `set-status`.
 
-- [ ] **Step 4: Commit this entry** — `402`'s file changes plus this entry's D11 update in one commit
-  scoped to this entry only (never batch entries). With no code changes, commit just the D11 update if
-  the file changed.
+- [ ] **Step 4: Commit this entry** — `402`'s file changes plus, in local mode, this entry's D11
+  update in one commit scoped to this entry only (never batch entries). With no code changes, commit
+  just the D11 update if the file changed. In GitHub mode the message names the issue
+  (`fix: DEF-003 (#42) …`), and with no code changes there is nothing to commit.
 
 - [ ] **Step 5: Loop** Steps 2-4 over the remaining targets.
 
-- [ ] **Step 6: Compact and write.** Run **Compaction** over the whole **Resolved Defects** section
+- [ ] **Step 6: Compact and write** (local mode only). Run **Compaction** over the whole **Resolved Defects** section
   (not just this run's entries), moving any entry that became terminal this run into it.
 
 - [ ] **Step 7: Summarize.** Per entry: `DEF-###`, `402`'s classification, resulting status, whether

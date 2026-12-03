@@ -49,7 +49,8 @@ file lists, diffs, and verification design internal unless the user asks for the
 routine steps or add a “review this plan / proceed?” gate. A setup request authorizes ordinary
 installation and non-conflicting merges within the selected scope once required choices are resolved.
 
-Ask only for unresolved scope/tool choices, each role's model confirmation, material conflicts or
+Ask only for unresolved scope/tool choices, the backlog tracker (when initializing a project), each
+role's model confirmation, material conflicts or
 consequential changes, and whether to run live tests. Give just enough context for that specific
 decision, not the entire plan. Already supplied choices need no repeated confirmation. Respect host
 permission prompts and explicit user limits, including plan-only or no-write requests.
@@ -212,6 +213,17 @@ Reuse `context-manager` **initialize** and its example for approved project init
 An existing file stays intact; flag missing isolation guidance for a separately approved merge.
 Ensure selected runtimes can find this guidance; create only needed imports/pointers, preserve legacy
 instructions, and verify scope/inheritance. A link is not proof that an instruction file is loaded.
+
+**Backlog tracker** (project initialization only). Ask `local` or `github`, recommending `local`
+unless the project already tracks work in GitHub issues; an existing `.specflow/specflow.json`
+answers it. `local` writes nothing. For `github`: confirm `gh` and `jq` are installed and
+`gh auth status` passes (else report the prerequisite), ask which repo holds the issues (default:
+this checkout's `origin`; a private repo is fine), and run the `tracker` skill's `setup` with that
+repo. If D10, D11 or feature folders exist, run its `import` with the repo: show the dry run, and
+import only on the user's yes; `import` writes `.specflow/specflow.json` as its last step, and say
+that there is no way back to `local` and that the deleted files await their commit. If the user
+declines, write nothing, so the project stays `local`. With nothing to import, write the config
+right after `setup`.
 
 Record changed paths as you go. On a failed write/validation, stop that target, report partial state,
 and offer a focused repair; do not roll back user changes, broadly delete directories, or report success.

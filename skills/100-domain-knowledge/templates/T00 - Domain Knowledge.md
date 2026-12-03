@@ -105,7 +105,7 @@
 - **Implications for `101-project-overview`**: [What value proposition, user framing, or scope choices D01 should reflect]
 - **Implications for architecture and data**: [Constraints or workflow realities D02-D05 must respect]
 - **Implications for UX and UI**: [Mental models, terminology, density, trust, or workflow expectations D06-D08 should reflect]
-- **Implications for feature planning**: [Which capabilities or feature slices deserve early attention]
+- **Implications for feature planning**: [Which domains or feature slices deserve early attention]
 
 ---
 

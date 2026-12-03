@@ -2,15 +2,19 @@
   TEMPLATE INSTRUCTIONS (remove this block before committing the filled document)
 
   This template structures D10-feature-overview.md.
-  - Add one section per capability, identified by C001, C002, etc.
+  - Add one section per domain: a stable area of the product, named as a noun (Customer, Events,
+    Billing; in a plugin repo, each plugin). Domains have a kebab-case slug, no ID and no status.
   - Add one subsection per feature, identified by F-prefixed IDs (F001, F002, ...)
-  - Feature IDs are globally unique across the entire project — never reset per capability
+  - Feature IDs are globally unique across the entire project — never reset per domain
   - Assign the next available F-number when adding a new feature; never reuse a retired ID
-  - Status: use 🔵 To Do | 🟡 In Progress | 🟢 Done for both capabilities and features
+  - Each feature belongs to exactly one domain, the one it mostly changes
+  - A feature too big for one iteration is a parent feature: its sub-features each get their own
+    F-ID and a **Parent** line, and sit directly under it
+  - Status: use 🔵 To Do | 🟡 In Progress | 🟢 Done for features
   - Bullets: 3–6 items per feature; each describes a behavior or rule, not an implementation task
   - Dependencies: list F-IDs only (e.g., F001, F003); use "None" if there are none
   - No implementation detail anywhere (no frameworks, SQL, file names)
-  - Capability names must use customer-facing language, not technical layer names
+  - Domain names use product language, not technical layer names
 -->
 
 # D10 — Feature Overview
@@ -28,9 +32,9 @@ See `.specflow/docs/D01-project-overview.md` for the full product vision and val
 
 ---
 
-## 🔵 C001 — [Capability Name]
+## Domain: [Domain Name] (`[domain-slug]`)
 
-_[One sentence: what this capability covers and why it matters to users or the business.]_
+_[One sentence, at most 100 characters: what area of the product this domain covers.]_
 
 ### 🔵 F001 — Feature Name
 
@@ -46,24 +50,34 @@ _[One sentence: what this capability covers and why it matters to users or the b
 
 ---
 
-### 🔵 F002 — Feature Name
+### 🔵 F002 — Large Feature Name
 
-[One sentence: what this feature delivers.]
+[One sentence: what this feature delivers. Too big for one iteration, so it is split below.]
 
-- [Behavior the feature must satisfy]
-- [What happens when the user does X]
-- [Data the feature reads, creates, or modifies]
-- [Constraint or rule that shapes behavior]
+- [Behavior]
+- [Behavior]
 
 **Dependencies**: F001
 
 ---
 
-## 🔵 C002 — [Next Capability Name]
+### 🔵 F003 — Sub-feature Name
 
-_[One sentence: scope and value of this capability.]_
+[One sentence: the slice of F002 this delivers.]
 
-### 🔵 F003 — Feature Name
+- [Behavior]
+- [Constraint or rule]
+
+**Parent**: F002
+**Dependencies**: None
+
+---
+
+## Domain: [Next Domain Name] (`[next-domain-slug]`)
+
+_[One sentence, at most 100 characters: what area of the product this domain covers.]_
+
+### 🔵 F004 — Feature Name
 
 [One sentence: what this feature delivers.]
 
@@ -71,15 +85,14 @@ _[One sentence: scope and value of this capability.]_
 - [Behavior]
 - [Constraint or rule]
 
-**Dependencies**: F002
+**Dependencies**: F003
 
 ---
 
 <!--
-  Continue this pattern for each capability.
-  Features within a capability: foundational slices first, dependent features after.
-  Aim for 3–8 features per capability. If a capability has more than 10, split it.
-  Total capabilities for a typical product: 3–7.
+  Continue this pattern for each domain.
+  Features within a domain: foundational slices first, dependent features after.
+  Reuse an existing domain before adding one; domains last as long as the product does.
 
   Status key:
   🔵 To Do | 🟡 In Progress | 🟢 Done

@@ -1,8 +1,19 @@
 {
   "name": "specflow",
+  "version": "0.1.0",
   "description": "Lightweight spec-driven workflow for building software with AI: the full SpecFlow skill catalog plus the coder, reviewer, validator, designer, and decider worker agents.",
-  "author": { "name": "Adam Jelinek", "url": "https://github.com/ajelinek" },
+  "author": {
+    "name": "Adam Jelinek",
+    "url": "https://github.com/ajelinek"
+  },
   "homepage": "https://ajelinek.github.io/SpecFlow",
   "repository": "https://github.com/ajelinek/SpecFlow",
-  "keywords": ["spec-driven", "workflow", "gherkin", "tdd", "skills", "agents"]
+  "keywords": [
+    "spec-driven",
+    "workflow",
+    "gherkin",
+    "tdd",
+    "skills",
+    "agents"
+  ]
 }

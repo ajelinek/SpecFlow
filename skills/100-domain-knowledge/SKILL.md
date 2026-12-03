@@ -46,7 +46,7 @@ Resolve these from existing context — D01, prior domain knowledge, the invocat
   as the result — don't research a guess.
 
 - [ ] **Step 2: Load existing context.** If `domain-knowledge.md` exists, treat it as a draft to
-  update. Read D01 and D10 when present. If the working directory already holds source code or
+  update. Read D01 and the feature backlog (D10, or the `tracker` skill's `list` in GitHub mode) when present. If the working directory already holds source code or
   project docs, run `@explore` once for a concise summary of high-signal files only (README, manifests,
   existing docs); in a greenfield or empty directory, skip it.
   Dispatch subagents per `run-log`: a fresh context and its own `dispatch` per call, in the caller's

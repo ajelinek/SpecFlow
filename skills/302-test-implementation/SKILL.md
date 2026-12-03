@@ -18,7 +18,8 @@ implementation is the source of truth; never silently turn this into feature del
 Change tests, not production code. The only routine exception is a minimal UI testability hook — an
 accessible label, accessible name, role, or stable selector that doesn't change user-visible behavior.
 
-**Output**: Updated test files and, if present, the feature `overview.md` status. No new `.specflow/`
+**Output**: Updated test files and, if the feature is tracked, its status (through the `tracker`
+skill). No new `.specflow/`
 artifact.
 
 ---
@@ -105,8 +106,9 @@ before the first dispatch; the Step 4 boundary is a new revision.
   catch regressions, and lint/build where they apply. On failure, a focused `@coder` repair of only
   the reported failure or approved hook, then rerun; stop if repairs stop converging.
 
-- [ ] **Step 12: Update feature status** if `overview.md` exists: `todo` → `implementing` at start,
-  → `done` after validation passes.
+- [ ] **Step 12: Update feature status** if the feature is tracked, with the `tracker` skill's
+  `set-status`: In Progress at start, Done after validation passes (`todo` → `implementing` → `done`
+  in local mode).
 
 - [ ] **Step 13: Summarize.** Test scope and scenarios covered; test files changed; helpers, fixtures,
   or page objects added or updated; whether the UI exception was used; smells found, each typed as UX,

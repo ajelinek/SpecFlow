@@ -16,7 +16,9 @@ Keep required structured syntax unchanged.
 Produce a short document covering only a feature's business scope and primary user journey — no test
 detail, no implementation design.
 
-**Output path**: `.specflow/features/<fid>-<feature-slug>/overview.md`
+**Output**: the feature's overview, through the `tracker` skill (`update-body <fid> overview`) —
+`.specflow/features/<fid>-<feature-slug>/overview.md` in local mode, the `overview` section of the
+feature issue in GitHub mode. Load `tracker` first.
 
 ---
 
@@ -47,12 +49,14 @@ separate required values; the slug alone is never an acceptable folder name, eve
 
 ## Steps
 
-- [ ] **Step 1: Resolve feature identity.** Read `.specflow/docs/D10-feature-overview.md` if it
-  exists. If the feature is there, use its `F-ID` and behavior bullets as the scope anchor. If not,
-  ask whether to add it to D10 first or explicitly assign an `F-ID` — never create the folder without
-  one. Build the folder per the Feature Folder Rule and use that exact string for every path.
+- [ ] **Step 1: Resolve feature identity.** Look the feature up with the tracker's `list`/`get`. If
+  it's there, use its `F-ID` and behavior bullets as the scope anchor. If not, ask whether to add it
+  to the backlog first (tracker `create`) or explicitly assign an `F-ID` — never write the overview
+  without one. In GitHub mode an explicitly assigned `F-ID` still goes through `create` (with its
+  collision check), so the issue exists before Step 7. Local mode: build the folder per the Feature Folder Rule and use that exact string for
+  every path.
 
-- [ ] **Step 2: Load context.** Start with the request and any existing `overview.md`. Consult the
+- [ ] **Step 2: Load context.** Start with the request and any existing overview (tracker `get`). Consult the
   relevant D01/D02/D07 or domain-knowledge sections only for a product, architecture, navigation, or
   business question affecting this feature. Do not read the collection just because it exists or
   refresh upstream docs as part of feature drafting. Note missing context that affects accuracy.
@@ -81,8 +85,10 @@ separate required values; the slug alone is never an acceptable folder name, eve
   real outcomes, not renamed scope bullets; out-of-scope lists explicit exclusions; the journey leads
   with user-visible flow and stays on the primary path.
 
-- [ ] **Step 7: Write and summarize.** Use `./templates/overview.md` with front matter `feature`
-  (slug), `fid`, and `status: todo`. `status` is the feature lifecycle source of truth (`todo` →
-  `implementing` → `done`), updated in place; the file never moves between directories. Report the
-  resolved `fid`, `feature-slug`, exact output path, missing context that may affect accuracy, and
-  suggest `202-spec-design` next.
+- [ ] **Step 7: Write and summarize.** Use `./templates/overview.md`. Local mode: front matter
+  `feature` (slug), `fid`, and `status: todo`; `status` is the feature lifecycle source of truth
+  (`todo` → `implementing` → `done`), updated in place; the file never moves between directories.
+  GitHub mode: write it with `update-body <fid> overview` (no front matter; the issue's state is the
+  status), then `set-status <fid> "In Progress"`. Report the resolved `fid`, `feature-slug`, where it
+  was written (path or issue number), missing context that may affect accuracy, and suggest
+  `202-spec-design` next.

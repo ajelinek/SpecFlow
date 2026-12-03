@@ -18,7 +18,10 @@ status tracking. `overview.md` defines feature scope; `specs.feature` defines be
 don't duplicate the overview here. The file lives in the feature folder defined by
 `201-high-level-design` (`<fid>-<feature-slug>`).
 
-**Output path**: `.specflow/features/<fid>-<feature-slug>/specs.feature`
+**Output**: the feature's scenarios, through the `tracker` skill (`update-body <fid> scenarios`) —
+`.specflow/features/<fid>-<feature-slug>/specs.feature` in local mode, the `scenarios` section of the
+feature issue in GitHub mode (one checkbox per scenario, then the Gherkin with no `@status_*` tags;
+the checkbox is the status). Load `tracker` first.
 
 ---
 
@@ -36,21 +39,21 @@ still missing, return the question to the caller unanswered.
 **Inline handoff.** When `301` explicitly requests an inline scenario revision, use its supplied scope,
 outcomes, current scenario text/IDs, coverage, constraints, and proposed behavior change as context.
 Return revised scenarios and a concise change summary to the caller without creating a folder or
-artifact. Follow the coverage and quality checks below, but skip file-writing steps; update an existing
-`specs.feature` only when the handoff explicitly authorizes it. Missing material context is a blocking
+artifact. Follow the coverage and quality checks below, but skip file-writing steps; update existing
+scenarios (tracker `update-body`) only when the handoff explicitly authorizes it. Missing material context is a blocking
 question, not permission to infer behavior.
 
 ---
 
 ## Steps
 
-- [ ] **Step 1: Load feature context.** Read the feature's `overview.md` or the explicit inline
+- [ ] **Step 1: Load feature context.** Read the feature's overview (tracker `get`) or the explicit inline
   handoff. Consult relevant D01/D07 or domain-knowledge sections only to resolve a product,
   navigation, or business rule that affects these scenarios; do not refresh upstream docs. If neither
   an overview nor a sufficient handoff exists, ask for a short feature summary and primary user
   outcome as fallback context.
 
-- [ ] **Step 2: Review existing specs.** If `specs.feature` exists, continue its `TS#`/`TSM#`
+- [ ] **Step 2: Review existing specs.** If scenarios exist (tracker `get`), continue their `TS#`/`TSM#`
   numbering (never renumber). Otherwise start at `TS001` and `TSM001`.
 
 - [ ] **Step 3: Plan coverage before writing.** Don't default to a new scenario per coverage item.
@@ -76,8 +79,10 @@ question, not permission to infer behavior.
     receiving the confirmation email beats three scenarios for validation, storage, and dispatch.
     Split only when a scenario gets so long failures become hard to diagnose.
   - each scenario independently runnable; `Scenario Outline` when a flow varies only by data
-  - every new scenario has a path tag (`@happyPath`, `@errorPath`, `@edgePath`) and `@status_pending`;
-    status tags track lifecycle in place: `@status_pending` → `@status_implementing` → `@status_done`
+  - every new scenario has a path tag (`@happyPath`, `@errorPath`, `@edgePath`). Local mode: also
+    `@status_pending`; status tags track lifecycle in place: `@status_pending` →
+    `@status_implementing` → `@status_done`. GitHub mode: no status tag; a new scenario gets an
+    unticked checkbox
   - `Given` preconditions, `When` the primary user action, `Then`/`And` observable outcomes
   - **steps describe behavior, not implementation**: "The user sees a confirmation message" is valid;
     "The component re-renders with success state" is not
@@ -86,10 +91,12 @@ question, not permission to infer behavior.
 
 - [ ] **Step 5: Quality check.** Every scenario validates a user-observable outcome; existing
   scenarios were extended where cleaner; no new `TS#` gaps or duplicates; all new scenarios are
-  `@status_pending`; scenario kinds match the coverage level; valid Gherkin; every scenario sits in a
-  `TSM#` module.
+  pending (`@status_pending` locally, unticked in GitHub mode); scenario kinds match the coverage level; valid Gherkin; every scenario sits in a
+  `TSM#` module; in GitHub mode, every scenario has exactly one checkbox and the body fits the
+  tracker's size budget.
 
 - [ ] **Step 6: Write and summarize.** Update existing scenarios in place, then append truly new
-  modules/scenarios. Report the path, `TS#` scenarios updated, new scenarios and their `TS#` range,
+  modules/scenarios, and write them with the tracker's `update-body <fid> scenarios`. Report where
+  they were written (path or issue number), `TS#` scenarios updated, new scenarios and their `TS#` range,
   coverage level, missing context that may affect coverage, a suggested later pass if coverage was
   Happy Path Only, and suggest `301-spec-implementation` for substantial feature delivery next.

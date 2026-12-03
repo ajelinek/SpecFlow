@@ -3,7 +3,7 @@ name: 501-browser-qa-analyst
 description: >
   Use `501` to explore a live site in a real, visible Chrome browser like a QA analyst — click
   through flows, judge behavior against what a reasonable user would expect, and log defects with
-  repro steps to the D11 defect backlog. Trigger it for prompts like "501", "browser QA", "QA
+  repro steps to the defect backlog (D11, or bug issues in GitHub tracker mode). Trigger it for prompts like "501", "browser QA", "QA
   analyst pass", "explore this site for bugs", or "find defects on this site".
 argument-hint: "[starting-url] [credentials?] [priority-features?]"
 ---
@@ -21,8 +21,9 @@ This skill only explores and logs. It never writes Gherkin, never fixes anything
 `202`, `301`, `402`, or `502` — turning entries into fixes is a separate, manually triggered pass
 (`502-defect-resolution`, or `202`/`301`).
 
-**Output**: `.specflow/docs/D11-exploratory-defects.md` — one running backlog updated in place across
-runs. Its template (`./templates/D11-exploratory-defects.md`) defines statuses, severities, entry
+**Output**: the defect backlog, through the `tracker` skill — `.specflow/docs/D11-exploratory-defects.md`
+in local mode, one bug issue per defect in GitHub mode (`file-bug`, `update-bug`, `set-status`,
+`comment-bug`). Load `tracker` before Step 6. One running backlog updated in place across runs. Its template (`./templates/D11-exploratory-defects.md`) defines statuses, severities, entry
 fields, section placement, and the `Not a Defect` rationale rule; follow it. D11 is not a general
 defect log: defects found outside a `501` run are fixed and documented in the commit/PR, not appended.
 
@@ -89,7 +90,11 @@ authenticated surface.
 - [ ] **Step 5: Continue until the discovered surface is covered** — every page/flow in the discovery
   map exercised at least once. That, not a timer or defect count, is the completion condition.
 
-- [ ] **Step 6: Reconcile against the backlog** — only now, once, read D11 if it exists. Never
+- [ ] **Step 6: Reconcile against the backlog** — only now, once, read it (tracker `list` and `get`
+  for bugs).
+  Same statuses, fields and rules in both modes; in GitHub mode a note is a `comment-bug`, a new
+  entry is a `file-bug` (sub-issue of the feature it was found in when that's clear), and severity is
+  a label. Never
   pre-filter exploration by what's already logged. Two findings are the same defect when they share
   flow/page and failure mode, even if click path or data differ slightly; when unsure, keep them
   distinct — collapsing unrelated issues loses detail a fix pass needs. For each raw finding:
@@ -112,7 +117,8 @@ authenticated surface.
   `Reopened` — never `Fixed`, `Won't Fix`, or `Not a Defect`. Flag any `Not a Defect` entry missing a
   rationale as incomplete.
 
-- [ ] **Step 7: Write the file** — from the template if new, otherwise in place. Every entry has all
+- [ ] **Step 7: Write the backlog** — local mode: from the template if new, otherwise in place;
+  GitHub mode: through the tracker, every entry its own bug issue. Every entry has all
   template fields (no partial entries); ids stay stable and are never renumbered; entries whose status
   changed move to the matching section per the template.
 

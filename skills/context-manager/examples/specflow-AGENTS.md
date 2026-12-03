@@ -8,6 +8,9 @@ This folder holds SpecFlow's generated project memory. See root `AGENTS.md` for 
   docs relevant to the task at hand.
 - `features/<F-ID>-<slug>/` — one folder per documented feature (`overview.md`, `specs.feature`).
   `301` keeps code-grounded design and its reviews in memory unless persistence is requested.
+- `specflow.json` — `"tracker": "github"` means D10, D11 and the feature folders live in GitHub
+  issues instead (a feature's overview and scenarios in its issue body). Reach them through the
+  `tracker` skill, never by hand.
 
 ## Context and Updates
 
@@ -29,4 +32,5 @@ as approval. Preserve lifecycle/status updates and audit records required by the
 Each `features/` folder belongs to exactly one feature. When working on a feature, read and write
 only inside that feature's own folder. Do not open, read, or draw context from a different
 feature's folder unless the user explicitly asks you to compare or reference it — sibling features
-may be stale, superseded, or simply irrelevant to the one in progress.
+may be stale, superseded, or simply irrelevant to the one in progress. In GitHub tracker mode the
+same rule applies to feature issues: read only the issue of the feature being worked on.

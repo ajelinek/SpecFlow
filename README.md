@@ -392,6 +392,12 @@ to a forked or background subagent.
   phase state, dispatches, and results, so every worker starts in a fresh context and reads only the
   lines its dispatch names. Requires `jq`; follow a run with `tail -f <run>/events.jsonl | jq -c .`.
 
+- `tracker`: the one owner of the backlog — domains, features, their overview and scenarios, and
+  defects. `.specflow/specflow.json` picks the mode: `local` (default; D10, D11 and feature
+  folders) or `github` (one GitHub issue per feature and defect, a `domain:<slug>` label for each
+  domain, sub-issues for features that are broken down, and blocked-by links, driven by the `gh`
+  CLI). `specflow-setup` asks which, and imports an existing local backlog.
+
 ## Quality Assurance Skills
 
 These explore a live, running system and work its findings toward resolution — a different kind of

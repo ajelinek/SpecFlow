@@ -496,8 +496,9 @@ it('901 cannot use review-limit resolution to waive validation or confirmed defe
 it('901 checks pending and terminal ledger state before treating an overview as completed', () => {
   const content = readWorkflow('skills/901-feature-loop/SKILL.md');
   const identity = content.slice(content.indexOf('**Step 3:'), content.indexOf('**Step 4:')).replace(/\s+/g, ' ');
-  expect(identity).toMatch(/inspect.*`implementation-log\.jsonl`.*before interpreting.*`status: done`/i);
-  expect(identity).toMatch(/incomplete.*overrides.*`status: done`/i);
+  expect(identity).toMatch(/inspect.*`implementation-log\.jsonl`.*before interpreting.*Done status/i);
+  expect(identity).toMatch(/never this run's own/i);
+  expect(identity).toMatch(/incomplete.*overrides.*Done status/i);
   expect(identity).toMatch(/cap-only terminal.*Review-Limit Resolution/i);
   expect(identity).toMatch(/substantive blocker.*leave the branch unmerged/i);
   expect(identity).toMatch(/Never use a new `F-ID`.*reset.*budget/);
@@ -529,7 +530,7 @@ it('901 owns whole-feature completion only after its final gate', () => {
 it('901 rebuilds round-1 scenarios that round 2 materially changes', () => {
   const content = readWorkflow('skills/901-feature-loop/SKILL.md');
   const round2 = featureLoopStep(content, 16);
-  expect(round2).toMatch(/`@status_done` scenario.*changed.*back to `@status_pending`.*keeping its `TS###`/);
+  expect(round2).toMatch(/done scenario.*changed.*back to pending.*keeping its `TS###`/);
   expect(round2).toMatch(/Wording-only edits keep their status/);
 });
 

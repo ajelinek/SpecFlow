@@ -26,7 +26,7 @@ intended behavior change or product-capability ambiguity.
 ## Required Inputs
 
 1. **Failure anchor** — failing test name, file, command, stack trace, CI link, failure screenshot,
-   or an existing `.specflow/docs/D11-exploratory-defects.md` entry (`DEF-###`)
+   or an existing defect (`DEF-###`) whose fields `502` passes in
 2. **Execution surface** — UI, API, integration, unit, or mixed
 3. **Change window** — recent commits, diff range, PR, or changed files likely related
 4. **Decision boundary** — tests only, source only, or either once classified
@@ -74,8 +74,9 @@ The third bucket is mandatory — don't force every failure into "test bug" or "
   before changing code. Confirm the failure is current and not superseded by unrelated breakage;
   record pre-existing failures that weaken confidence.
 
-- [ ] **Step 3: Load intent sources** — the test name and body, `.feature` file, feature
-  `overview.md`, implementation doc, inline comments, nearby assertions, adjacent tests — to
+- [ ] **Step 3: Load intent sources** — the test name and body, `.feature` file and feature
+  `overview.md` (or, in GitHub tracker mode, the scenario and overview text the caller passed in),
+  implementation doc, inline comments, nearby assertions, adjacent tests — to
   understand what the test protects.
 
 - [ ] **Step 4: Inspect recent code movement** — required before deciding the fix path. Review recent
@@ -116,12 +117,12 @@ The third bucket is mandatory — don't force every failure into "test bug" or "
   surface. If the fix doesn't converge, reassess the classification rather than iterating blindly.
 
 - [ ] **Step 11: Record rationale.** Why this classification, the supporting evidence, and residual
-  fragility. If triggered by a D11 `DEF-###` entry, append a triage note (classification and outcome)
-  to it. Never create a `DEF-###` entry (only `501-browser-qa-analyst` does) and never change its
-  status — `502-defect-resolution` applies status when it dispatched this run; otherwise status is
-  left to whoever reads the note.
+  fragility. If triggered by a `DEF-###`, write a triage note (classification and outcome) into your
+  result for the caller; never write to D11 or a bug issue yourself. `502-defect-resolution` records
+  the note and applies status in either tracker mode. Never create a `DEF-###` (only
+  `501-browser-qa-analyst` does).
 
 - [ ] **Step 12: Summarize.** Failing test scope; reproduction command; commits or files reviewed;
   classification (`test defect`, `source defect`, or `behavior change / ambiguous intent`) and why it
   won; files changed and whether tests, source, or both; final validation result; any decision that
-  was required; if D11-triggered, confirmation the triage note was appended.
+  was required; if `DEF-###`-triggered, the triage note.
