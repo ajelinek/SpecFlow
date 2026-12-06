@@ -1,6 +1,6 @@
 ---
 title: 301 Spec Implementation
-description: Design and review substantial changes in memory, implement tests-first, independently refine the diff, and validate.
+description: Ground a substantial change in existing code, implement it tests-first, independently review the actual diff, and validate.
 sidebar:
   order: 1
 ---
@@ -10,9 +10,9 @@ import PromptBlock from '../../../components/PromptBlock.astro';
 
 ## What this skill is for
 
-`301-spec-implementation` is the main implementation workflow for substantial features or feature chunks. It prepares feature context, builds a compact implementation design in memory, and requires two independent reviews before coding. One coder implements tests-first, a fresh coder reviews and refines the actual diff, and one validator runs the final checks.
+`301-spec-implementation` is the main implementation workflow for substantial features or feature chunks. The calling agent drives it directly: it grounds scope and reuse in the existing code, writes a compact code design and shared check plan to the run log, and dispatches one coder to implement tests-first. One fresh, read-only reviewer then checks the actual diff, a fresh coder makes any bounded fixes and cleanup, and one validator runs the final checks.
 
-**Output**: Updated source and test files in the codebase. An existing `overview.md` stays `implementing` for partial scope, which is reported as scope complete, not feature done. `301` marks it `done` only when the explicit run scope represents the whole feature and all acceptance gates pass. Under `901`, the caller owns whole-feature completion at its final gate instead.
+**Output**: Updated source and test files in the codebase. An existing feature is set to In Progress at the start and stays `implementing` for partial scope, which is reported as scope complete, not feature done. `301` marks it `done` only when the explicit run scope represents the whole feature and all acceptance gates pass. Under `901`, the caller owns whole-feature completion at its final gate instead.
 
 ## When to use it
 
@@ -28,67 +28,57 @@ import PromptBlock from '../../../components/PromptBlock.astro';
 - When you want to add or repair tests for already-implemented behavior
 
 <Callout tone="core" title="301 is an orchestration workflow">
-  `301` separates design review, implementation, independent refinement, and final validation. Two fresh, read-only `reviewer` assignments assess the same complete design brief before implementation starts. The implementation coder owns baseline and red/green checks; a fresh coder owns refinement; `validator` owns final acceptance checks. UI-affecting work should consult `designer` during preparation. Checkpoints within an assignment do not require separate worker calls.
+  The calling context is the driver: it owns design and decisions and dispatches every worker itself, with no relay subagent. The `coder` owns tests, source, repairs, and its development checks; a separate read-only `reviewer` checks the actual diff; `validator` owns final acceptance checks. Every worker call is a fresh context coordinated through the run log. There is no automatic designer, explorer, independent pre-implementation design review, or second refinement coder.
 </Callout>
 
 ## If feature artifacts are missing
 
-If `overview.md` or `specs.feature` is missing, `301` uses inline guided generation for the missing `201` overview or `202` scenario context. It resolves the necessary scope and behavior without writing files unless you ask. Running `201` and `202` directly still produces their normal persisted artifacts.
+If the feature overview or scenarios are missing, `301` applies `201` and `202` guidance inline to resolve the necessary scope and behavior. It needs no new feature ID, folder, or artifact for an inline request and writes no files unless you ask. Running `201` and `202` directly still produces their normal persisted artifacts.
 
-The implementation design stays in memory unless you explicitly ask to persist it. It is versioned working context for the run, not a required feature artifact.
+The code design and check plan live in the run log, not in repo artifacts, unless you explicitly ask to persist them.
 
 ## The phases
 
-### Phase 0: Prepare
+### Phase 0: Ground scope and reuse
 
-Read the `201` overview and `202` scenarios, or generate missing context inline. Inspect the current code, project guidance, architecture, standards, and existing tests. Search for reuse candidates before choosing an approach, and record the paths checked.
+Read the feature's overview and scenarios when present, or synthesize missing context inline. Load `engineering-principles`, project rules, standards, and the relevant D01-D08 context; follow the existing UI design without invoking a designer. Build a code-checked reuse inventory: the existing owners, helpers, fixtures, and dependencies that nearly provide the behavior, the chosen owner, and why extension is or isn't enough. Set an existing feature to In Progress and record the starting commit and any already-dirty paths.
 
-### Phase 1: Design in memory
+### Phase 1: Code design and shared check plan
 
-Build a compact, versioned design covering the approach, modules and responsibility boundaries, contracts, state and data flow, scenario-to-change/test mapping, validation checks, and assumptions. Explain alternatives only where a real choice needs resolving. Name what will be reused or extended, and justify anything new against the existing candidates.
+Append a versioned brief to the run log covering the goal, design (approach, module responsibilities, contracts, scenario-to-change-to-test mapping), references, owners and reuse decisions, rules and boundaries, and the base commit. The driver self-checks it for completeness, feasibility, reuse, and contracts against actual code, and resolves material questions before dispatch. There are no mandatory pre-implementation reviewer calls.
 
-### Phase 2: Review readiness
+The same brief carries one **shared check plan**, selected once and reused by coder, reviewer, and validator: behavior to prove, test owners, baseline and red/green development checks, exact acceptance commands, why those checks cover the change, and the triggers that would expand them.
 
-Dispatch two fresh, independent, read-only reviewers with the **same complete brief revision**, full scoped scenarios, constraints, readiness criteria, and exact source/doc/standards references. Neither relies on inherited memory or sees the other's conclusions:
+### Phase 2: Implement tests-first
 
-- **Walkthrough review** follows the scenarios end to end, checking integration, reuse, and completeness.
-- **Adversarial review** challenges assumptions and applicable risks, such as authorization, data integrity, concurrency, failure handling, compatibility, and accessibility. It skips risks that do not apply.
+Dispatch one coder pinned to the current brief. In a single assignment it establishes the targeted baseline, writes or extends tests and demonstrates the intended red failure, then makes the smallest correct change to reach green and checks named regressions. Pre-existing failures need a caller decision before edits, and assertions are never weakened to reach green. Material discoveries return to the driver, which revises the brief and dispatches a fresh coder for the remaining work.
 
-The orchestrator resolves findings against code and scenario evidence, not by counting votes. Reviewers return `CHANGES_REQUIRED` whenever a required readiness criterion fails:
+### Phase 3: Independent review and bounded cleanup
 
-- Scope, outcomes, scenarios, and design agree without missing behavior or unjustified scope.
-- Every scoped scenario has a feasible end-to-end change path and observable checks.
-- Module ownership, integration, boundaries, contracts, and state/failure handling are explicit and compatible.
-- Reuse decisions are code-grounded, project/standards/UI constraints are satisfied, and any new dependency is explicitly approved.
-- Material assumptions and questions affecting correctness, safety, or feasibility are resolved by evidence.
+Dispatch one fresh, read-only reviewer with the brief, the scoped diff command, and the coder's result. It reads the actual source and tests rather than trusting the coder's summary, and checks:
 
-Allow at most **two repair rounds** after the initial reviews. Recheck affected roles in fresh contexts with the complete revised brief and their own findings' resolution evidence, never sibling conclusions. Recheck both roles when shared assumptions, scope, contracts, or scenario mappings change. Retain an unaffected review only where its criteria and evidence are unchanged. Normal acceptance requires both applicable reviews clean and every required criterion resolved.
+- Required behavior and contracts are correct, with applicable failure and security cases addressed.
+- Assertions meaningfully cover the scenarios and regressions and were not weakened.
+- Existing owners, fixtures, and helpers are reused; new code has a grounded justification.
+- No duplicate responsibility, copy-and-tweak code, unnecessary abstraction or dependency, or scope creep.
+- Naming, boundaries, maintainability, and project/UI standards are satisfied.
+- The check plan covers changed owners and affected consumers.
 
-At the cap, return a **`review_limit` decision packet**, not a terminal design blocker: the complete current brief and reviewed revision, consumed budget, actual verdicts, findings and evidence, concrete options, and a lowest-risk feasible recommendation. Under `901`, the existing decider selects the best evidence-backed way forward. Otherwise the caller decides. Re-enter at the pending phase with the caller's explicit resolution, not a fresh review budget.
+The verdict is `CLEAN` or `CHANGES_REQUIRED`, with every finding's severity, location, evidence, consequence, and smallest fix. The driver adjudicates findings by evidence, records a disposition for each finding and advisory, and dispatches a fresh coder for the bounded fixes and cleanup. A recheck is always a fresh reviewer dispatch.
 
-The resolution names the chosen approach, per-finding accepted/rejected/deferred dispositions, evidence, and any bounded corrections. Verify those corrections without another review cycle, then continue tests-first. Confirmed correctness/security defects and missing required behavior must be addressed, not deferred. Caller authorization never changes a reviewer verdict to `CLEAN`. A genuine inability to implement safely remains a substantive blocker; exhausting the review budget alone does not.
+Allow at most **two repair/recheck rounds** after the initial diff review, carried through validation repairs and never reset for a changed design or resumed run. At exhaustion, `301` returns a **`review_limit` packet** with the current brief, reviewed code state, consumed rounds, actual verdicts, outstanding findings, options, and a lowest-risk recommendation. Under `901`, the decider selects the way forward; otherwise the caller decides. Required behavior, coverage, and correctness/security defects cannot be deferred, and caller authorization never turns a verdict into `CLEAN`.
 
-### Phase 3: Implement tests-first
+### Phase 4: Isolated validation and close
 
-Assign one coder the approved design and scope. In one assignment, establish the baseline, write or extend tests, demonstrate the intended red failure, and implement the minimum source change to reach green. Keep baseline, red, and green evidence distinct.
-
-Material design discoveries during implementation, refinement, or validation repair return to readiness before more implementation. They use the same repair budget, not a new cap; when exhausted, obtain an explicit caller resolution against the changed evidence.
-
-### Phase 4: Independently review and refine
-
-Assign a fresh coder the approved design, scoped scenarios, and actual diff. Check the implementation against the design with distinct test-quality and source-quality checkpoints. Refine within scope and rerun affected checks. Preserve assertions, coverage, intended behavior, and public contracts; never weaken a test to make the implementation pass.
-
-### Phase 5: Validate and close
-
-Use one final validator assignment for the required test, lint, and build checks, with separate results for each. Close with verification evidence, review resolutions, remaining risks, and status updates when the feature artifacts exist. A failed required check is not a completed run.
+One validator assignment runs the check plan's exact test, lint, and build commands, with a separate passed/failed/blocked result for each mode. Failures go to a fresh coder without restarting the run; substantive repairs return to the reviewer under the remaining budget before all acceptance commands rerun. Close with honest status updates, a summary of reuse decisions, red/green evidence, review verdicts and dispositions, consumed repair rounds, final validator results, and any doc drift notes.
 
 ## What it produces
 
 - Updated source and test files
-- Status updates in `overview.md` (when it exists)
-- In-memory overview and scenarios when feature context is missing
-- A versioned in-memory implementation design and two independent readiness reviews
-- Baseline and red/green evidence, plus independent review findings and refinements
+- Status updates for an existing feature (In Progress at start, Done only for whole-feature delivery)
+- Inline overview and scenarios when feature context is missing
+- A versioned brief and shared check plan in the run log
+- Baseline and red/green evidence, plus an independent diff review with dispositions and bounded fixes
 - Final validation through test, lint, and build checks in one validator assignment
 
 ## Required inputs
@@ -96,7 +86,7 @@ Use one final validator assignment for the required test, lint, and build checks
 - A change request or spec reference
 - A clear scope: one `@TS###` scenario, one `TSM###` module, a full `.feature` file, or a tightly scoped plain-language description
 
-Existing selected scenarios need no coverage-level classification. Synthesizing or materially revising scenarios requires an explicit coverage choice from the specs, request, or context. If none is supplied, `301` returns a blocking question rather than choosing a default.
+Existing selected scenarios need no coverage-level classification. Synthesizing or materially revising scenarios uses the supplied coverage; if none is supplied, `301` asks for Happy Path Only, Balanced, or Comprehensive rather than choosing a default.
 
 ## Common prompts
 
@@ -106,26 +96,26 @@ Existing selected scenarios need no coverage-level classification. Synthesizing 
 
 ## What usually comes next
 
-On Comprehensive and Conservative paths, `401-cleanup` runs next: once for source, once for tests. Otherwise often nothing, since `301` already reviews and refines its own diff; run `401` only if the changed set warrants it.
+On Comprehensive and Conservative paths, `401-cleanup` runs next: once for source, once for tests. Otherwise often nothing, since `301` already reviews its own diff and makes bounded cleanup; run `401` only if the changed set warrants it.
 
 ## Practical guidance
 
 - Use `301` for substantial work, not tiny naming edits. The phase structure provides value on changes that would otherwise sprawl.
 - Let tests, lint, and build results decide whether the workflow is done — not conversation sentiment.
-- Give the fresh coder distinct test-quality and source-quality checkpoints in one assignment. Preserve assertions, coverage, intended behavior, and public contracts.
+- Ground the design in a real reuse inventory before dispatching the coder; extend existing owners before adding new code.
+- Select tests once in the shared check plan and reuse it across coder, reviewer, and validator.
 - Let coders run assigned development checks. Bundle final test, lint, and build checks into one validator assignment with separate results for each.
-- Keep both pre-implementation reviewers on the same complete brief revision. Resolve findings with evidence before assigning implementation.
-- On an interrupted run, rebuild the in-memory brief and design from current artifacts and code. Recheck both readiness roles while budget remains; otherwise obtain an evidence-matched caller resolution. Preserve consumed rounds; missing history counts as an exhausted budget, not a fresh cap.
+- On an interrupted run, resume from the run log's last state and brief revision. If the log is gone, rebuild the brief, check plan, scoped diff, and pending findings from current evidence. Preserve consumed rounds; missing repair history counts as an exhausted budget, not a fresh cap.
 
 ## Common mistakes
 
 - Starting `301` without a real scope boundary — scope creep inside an implementation run is harder to reverse
 - Using `301` for test-only work that belongs in `302`
 - Trying to revise Gherkin inside `301` instead of routing that work back through `202-spec-design`
-- Weakening tests during refinement to match the implementation
-- Starting implementation without either clean readiness reviews or an explicit evidence-backed caller resolution, or resetting the review budget to avoid making a decision
-- Treating the bounded refinement pass as a substitute for `401` on complex changes that genuinely benefit from a dedicated cleanup pass
+- Weakening tests during repairs to match the implementation
+- Letting the reviewer judge the coder's summary instead of the actual diff, or resetting the review budget to avoid making a decision
+- Treating the bounded cleanup in review as a substitute for `401` on complex changes that genuinely benefit from a dedicated cleanup pass
 
 <Callout tone="warning" title="The independent context is intentional">
-  `301` is strict about phase order: prepare, design in memory, independently review readiness, implement tests-first, independently refine, validate and close. Keep the red-before-green checkpoint, but do not create a worker handoff for every step. Reviewers assess the complete design brief; the fresh coder checks the actual diff, not just the implementer's summary.
+  `301` is strict about phase order: ground scope and reuse, design with a shared check plan, implement tests-first, independently review the diff, validate and close. Keep the red-before-green checkpoint, but do not create a worker handoff for every step. The reviewer checks the actual diff in a fresh context, never the implementer's summary or a resumed session.
 </Callout>

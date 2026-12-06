@@ -22,7 +22,7 @@ If you only use one part of SpecFlow, use this path:
 
 `201-high-level-design` -> `202-spec-design` -> `301-spec-implementation`
 
-`301` includes independent review and bounded refinement. Add `401-cleanup` when the changed set
+`301` includes independent diff review and bounded cleanup. Add `401-cleanup` when the changed set
 warrants a deeper, separately scoped source or test cleanup pass.
 
 Docs site development and deployment notes live in `site/README.md`.
@@ -200,7 +200,7 @@ What each step does:
 
 - `201-high-level-design`: creates a short feature overview and user journey
 - `202-spec-design`: writes Gherkin scenarios for the feature's expected behavior
-- `301-spec-implementation`: designs and reviews the approach in memory, implements tests-first, then independently refines and validates
+- `301-spec-implementation`: grounds the design in existing code, implements tests-first, independently reviews the diff, and validates
 - `401-cleanup`: provides a deeper cleanup pass when the changed set warrants it
 
 ### Example
@@ -264,7 +264,7 @@ Use these per feature.
 - `201-high-level-design`: create a short feature overview
 - `202-spec-design`: create the behavior spec in Gherkin
 
-`301` owns the codebase-grounded implementation design and independent readiness review. The design stays in memory rather than becoming another feature artifact.
+`301` owns the codebase-grounded implementation design and shared check plan. They live in the run log rather than becoming another feature artifact.
 
 If SpecFlow has a center of gravity, this is it.
 
@@ -321,7 +321,7 @@ Typical feature outputs:
 - `overview.md`
 - `specs.feature`
 
-`301` builds a compact, versioned implementation design in memory. Two fresh, independent, read-only reviewers assess the same complete brief revision before coding. After at most two repair rounds, remaining findings return to the caller for an explicit resolution; under `901`, the decider selects the best evidence-backed approach so implementation can continue without restarting the review budget. Actual reviewer verdicts and remaining risks stay visible.
+`301` grounds a compact, versioned code design and shared check plan in existing code, then one coder implements tests-first. One fresh, read-only reviewer checks the actual diff. After at most two repair/recheck rounds, remaining findings return to the caller for an explicit resolution; under `901`, the decider selects the best evidence-backed way forward without restarting the review budget. Actual reviewer verdicts and remaining risks stay visible.
 
 Missing `201` or `202` context is generated inline without writing files unless requested. Running those skills normally still produces the artifacts above.
 

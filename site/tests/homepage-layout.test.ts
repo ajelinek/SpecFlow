@@ -84,10 +84,10 @@ it('uses the same tested card selection and badge helpers for SSR and client upd
 it('explains 301 phases concisely with the existing implementation-page link', () => {
   const source = readSource('pages/index.astro');
   const summary = source.match(/<p class="home-path-selection__note"[^>]*>[\s\S]*?<\/p>/g)?.find((paragraph) => paragraph.includes('301'));
-  expect(summary).toMatch(/in-memory design/i);
-  expect(summary).toMatch(/walkthrough.*adversarial/i);
+  expect(summary).toMatch(/code-grounded design/i);
+  expect(summary).not.toMatch(/pre-implementation reviews/i);
   expect(summary).toMatch(/tests-first/i);
-  expect(summary).toMatch(/fresh.*review.*bounded refinement.*final validation/i);
+  expect(summary).toMatch(/fresh.*diff review.*bounded cleanup.*final validation/i);
   expect(summary).toContain('/implementation/301-spec-implementation/');
 });
 
@@ -117,12 +117,12 @@ it('updates board metadata without targeting matching radio data attributes', ()
   expect(source).toContain("board?.querySelector<HTMLAnchorElement>('[data-path-action]')");
 });
 
-it('explains full 301 design and reviews in the feature loop without removing aggregate cleanup', () => {
+it('explains the full 301 pass in the feature loop without removing aggregate cleanup', () => {
   const steps = featureLoopPhases.flatMap((phase) => phase.steps);
   const implementation = steps.find((step) => step.num === 10);
-  expect(implementation?.description).toMatch(/in-memory design/i);
-  expect(implementation?.description).toMatch(/walkthrough.*adversarial/i);
-  expect(implementation?.description).toMatch(/tests-first.*fresh.*review.*bounded refinement.*final validation/i);
+  expect(implementation?.description).toMatch(/code-grounded design/i);
+  expect(implementation?.description).not.toMatch(/walkthrough.*adversarial/i);
+  expect(implementation?.description).toMatch(/tests-first.*fresh.*diff review.*bounded cleanup.*final validation/i);
   expect(implementation?.techNote).toMatch(/no separate 401/i);
   expect(implementation?.techNote).not.toMatch(/skips its own cleanup/i);
   expect(steps.find((step) => step.num === 16)?.description).toContain('Step 10');
@@ -147,7 +147,7 @@ it('keeps the feature-loop visualization aligned with base sync, whole-feature r
 
 it('shows decider resolution at 301 review limits while keeping validation blocking', () => {
   const steps = featureLoopPhases.flatMap((phase) => phase.steps);
-  expect(steps.find((step) => step.num === 10)?.description).toMatch(/design-review limit.*decider.*resumes.*original budget/i);
+  expect(steps.find((step) => step.num === 10)?.description).toMatch(/diff-review limit.*decider.*resumes.*original budget/i);
   expect(steps.find((step) => step.num === 21)?.description).toMatch(/decisions cannot waive validation/i);
   expect(JSON.stringify(steps)).not.toMatch(/only two (checkpoints|points)/i);
 });

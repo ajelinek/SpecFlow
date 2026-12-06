@@ -95,7 +95,7 @@ export const implementationLogEvents: LogEventType[] = [
     writtenAt: 'every Decision Consult call',
     fields: 'step, question, decision, confidence; review_limit: scope, revision, repair_rounds, verdict, rationale, dispositions, verification, remaining_risks, next_step, supersedes_terminal (on resume)',
     sample:
-      '{"type":"decision_consult","ts":"2026-07-19T15:03:02Z","step":10,"trigger":"review_limit","scope":"TSM001/TS002","revision":"brief-r3/code-a1b2c3d","repair_rounds":2,"verdict":"CHANGES_REQUIRED","question":"Choose how to proceed after design reviews","decision":"retain existing service boundary","confidence":"high","rationale":"Existing owner covers the scenario without a new abstraction","dispositions":[{"finding":"split service","status":"rejected","evidence":"existing service owns this transaction"}],"verification":"pending; append verification before advancing","remaining_risks":[],"next_step":"resume 301 tests-first implementation"}',
+      '{"type":"decision_consult","ts":"2026-07-19T15:03:02Z","step":10,"trigger":"review_limit","scope":"TSM001/TS002","revision":"brief-r3/code-a1b2c3d","repair_rounds":2,"verdict":"CHANGES_REQUIRED","question":"Choose how to proceed after diff review","decision":"retain existing service boundary","confidence":"high","rationale":"Existing owner covers the scenario without a new abstraction","dispositions":[{"finding":"split service","status":"rejected","evidence":"existing service owns this transaction"}],"verification":"pending; append verification before advancing","remaining_risks":[],"next_step":"resume 301 pending review phase"}',
   },
   {
     type: 'feedback_pass',
@@ -272,10 +272,10 @@ export const featureLoopPhases: FeatureLoopPhase[] = [
           { id: '@decider', when: '301 review limit or per-module fallback' },
         ],
         description:
-          'Each scenario gets the full 301 pass: in-memory design, independent walkthrough and adversarial reviews, tests-first implementation, fresh post-implementation review, bounded refinement, and final validation. At a design-review limit, the decider selects an evidence-backed approach and 301 resumes with the original budget and explicit dispositions. Confirmed defects and validation failures remain blocking. The Module Check and commit batch to the whole module.',
+          'Each scenario gets the full 301 pass: code-grounded design and check plan, tests-first implementation, fresh independent diff review, bounded cleanup, and final validation. At a diff-review limit, the decider selects an evidence-backed way forward and 301 resumes its pending phase with the original budget and explicit dispositions. Confirmed defects and validation failures remain blocking. The Module Check and commit batch to the whole module.',
         commit: 'test cycle: <TSM###> implement + status',
         techNote:
-          'No separate 401 pass per scenario; 301 keeps its own review and bounded refinement. Steps 11/12 deliberately clean the round’s files in aggregate.',
+          'No separate 401 pass per scenario; 301 keeps its own diff review and bounded cleanup. Steps 11/12 deliberately clean the round’s files in aggregate.',
         loop: loopStep10,
       },
       {

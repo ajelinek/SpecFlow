@@ -61,7 +61,7 @@ Use `302` when the behavior already exists and only tests are missing. If the be
 <details>
 <summary>Why is 401 separate from 301?</summary>
 
-`301` already includes independent review and bounded refinement. `401` is a deeper cleanup-only pass with a strict source-versus-test boundary, so each run stays small. The Comprehensive and Conservative paths include it; on Minimal it is optional.
+`301` already includes independent diff review and bounded cleanup. `401` is a deeper cleanup-only pass with a strict source-versus-test boundary, so each run stays small. The Comprehensive and Conservative paths include it; on Minimal it is optional.
 
 </details>
 

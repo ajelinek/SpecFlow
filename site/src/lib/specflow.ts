@@ -135,7 +135,7 @@ export const workflowPaths: WorkflowPath[] = [
     label: 'Lean',
     icon: 'lean',
     sequence: '301',
-    description: 'Start at 301. Design and two independent design reviews still happen before tests-first implementation, fresh review, refinement, and validation.',
+    description: 'Start at 301. Code-grounded design, tests-first implementation, independent diff review with bounded cleanup, and validation still happen.',
     note: 'Fewest persisted artifacts, not fewer safeguards. Use it when the scope is already clear.',
     action: '/core-workflow/',
   },
@@ -314,7 +314,7 @@ export const skills: Skill[] = [
   {
     slug: '301-spec-implementation',
     label: '301-spec-implementation',
-    purpose: 'Design in memory, run independent walkthrough and adversarial reviews before implementation, build tests-first, then run fresh review and bounded refinement before final validation.',
+    purpose: 'Ground the design in existing code, build tests-first, then run an independent diff review and bounded cleanup before final validation.',
     whenToUse: 'Use it for the main implementation pass when the change is larger than a tiny isolated edit.',
     tier: 'core',
     category: 'Implementation and Cleanup',

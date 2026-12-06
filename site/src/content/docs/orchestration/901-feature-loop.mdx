@@ -15,7 +15,7 @@ export const featureLoopHref = withBase('/FeatureLoop/', import.meta.env.BASE_UR
 
 `901-feature-loop` runs one feature end-to-end on its own branch, headless: a green four-layer baseline gate, then `201` -> `202` (Happy Path) -> per-scenario `301` grouped by `TSM#` module -> aggregate `401` cleanup and a round close-out green check -> an optional expanded-coverage round -> base sync -> whole-feature review -> final validation -> merge. Each scenario gets its own `301` pass and `specs.feature` status-tag update; the module gets the lightweight Module Check and commit.
 
-`900-feedback-loop` reviews the persisted overview, specs, and aggregate cleanup passes. Each `301` separately owns its in-memory implementation design, two independent readiness reviews, tests-first build, fresh-coder refinement, and final validator. Review budgets remain bounded: at the cap, `901` uses the existing decider to select the best evidence-backed way forward, records the decision, and continues instead of ending the run.
+`900-feedback-loop` reviews the persisted overview, specs, and aggregate cleanup passes. Each `301` separately owns its code design and check plan, tests-first build, independent diff review with bounded cleanup, and final validator. Review budgets remain bounded: at the cap, `901` uses the existing decider to select the best evidence-backed way forward, records the decision, and continues instead of ending the run.
 
 The full four-layer Green Check (unit, integration/e2e, lint, and build as four separate `@validator` calls) runs at the baseline, the Round 1 close-out, and the final gate. The lighter two-layer Module Check runs once per module. Eligible decisions use the **Decision Consult**, not a user question. Every step, scenario, gate, consult, and feedback pass appends to a durable audit trail.
 
@@ -29,7 +29,7 @@ Executable validation — Green Checks, Module Checks, and `301`'s required test
 
 - **Repairs stop when progress stops.** Each repair round fixes every reported failure and reruns all layers for that gate. Repairs continue while failures keep dropping; a round that doesn't reduce them is non-convergence.
 - **A red Round 1 ends the run.** Round 2 never builds on top of a failing round close-out.
-- **Review caps end debate, not the feature run.** Every exhausted artifact, cleanup, `301` readiness, or Feature Review budget enters Review-Limit Resolution. The original verdict and outstanding findings stay visible.
+- **Review caps end debate, not the feature run.** Every exhausted artifact, cleanup, `301` diff review, or Feature Review budget enters Review-Limit Resolution. The original verdict and outstanding findings stay visible.
 
 ### Review-Limit Resolution
 
@@ -98,7 +98,7 @@ A run interrupted mid-module resumes on the current working tree at the first sc
 - A dedicated `feature/<fid>-<feature-slug>` branch (`feature/F013-invoice-approval` locally, `feature/42-invoice-approval` in GitHub mode), created from the current branch, with a commit after every stage
 - A green four-layer baseline (`@validator`: unit, integration/e2e, lint, build) confirmed before any branch or design work starts
 - Every design/spec artifact (`201` overview, `202` specs) reviewed and refined by `900-feedback-loop` before the run advances
-- Each `301`'s in-memory design reviewed for readiness independently, with explicit decider resolutions at exhausted review budgets
+- Each `301`'s diff reviewed independently, with explicit decider resolutions at exhausted review budgets
 - Round 1 (Happy Path Only, always runs) and an optional Round 2 (`none` / `balanced` / `comprehensive` coverage, default `balanced`) — Round 2 builds new scenarios plus any round-1 scenarios it materially changed, not Round 1 again
 - Aggregate source and test cleanup passes at the end of each round, each reviewed by `900-feedback-loop`
 - A base-branch sync, a whole-feature Feature Review completed by a clean verdict or explicit decider resolution, and a four-layer final validation pass on that same code
@@ -124,12 +124,12 @@ Once the loop merges back into the base branch, the feature branch is kept (not 
 
 ## Practical guidance
 
-- Per-scenario build steps run as direct sequential `301` calls, never wrapped in `900-feedback-loop`. `301` owns its in-memory design/readiness gate and bounded refinement. The Module Check and commit apply to the whole module
+- Per-scenario build steps run as direct sequential `301` calls, never wrapped in `900-feedback-loop`. `301` owns its code design, independent diff review, and bounded cleanup. The Module Check and commit apply to the whole module
 - Only design/spec artifacts, aggregate end-of-round cleanup, and the final Feature Review get the `900-feedback-loop` treatment; exhausted budgets at any review stage route through the decider
 - The full four-layer Green Check runs only at the baseline, the Round 1 close-out, and the final gate, as four separate `@validator` calls; the per-module Module Check is a lighter two-layer pass (lint plus that module's own spec tests) run once after every scenario in the module has its own `301` pass. Failing tests route to `402-test-correction`, lint/build failures to a focused `@coder` repair pass
 - Scope-expansion authorization for aggregate `401` cleanup applies only to whichever round actually runs last
 - All git operations run directly in the orchestrating context, never delegated to a subagent
-- Keep aggregate `401` cleanup and `900` review separate from `301`'s own design reviews and fresh-coder refinement
+- Keep aggregate `401` cleanup and `900` review separate from `301`'s own diff review and bounded cleanup
 
 ## Common mistakes
 

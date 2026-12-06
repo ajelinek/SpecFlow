@@ -79,7 +79,7 @@ The Comprehensive and Conservative paths finish with `401-cleanup`, run once for
 - Compare the Comprehensive, Conservative, Minimal, and Lean paths on the homepage. Lean starts directly at `301`.
 
 <Callout tone="tip" title="What 301 does when artifacts are missing">
-  `301` generates missing `201` overview or `202` scenario context inline and writes no files unless asked. Every run builds an implementation design in memory and sends it to two independent, read-only reviewers before coding. After two repair rounds, remaining findings return for an explicit caller resolution; under `901`, the decider chooses how to continue rather than stopping at the review limit.
+  `301` generates missing `201` overview or `202` scenario context inline and writes no files unless asked. Every run grounds a code design and check plan in existing code, implements tests-first, and sends the actual diff to one fresh, read-only reviewer. After two repair/recheck rounds, remaining findings return for an explicit caller resolution; under `901`, the decider chooses how to continue rather than stopping at the review limit.
 </Callout>
 
 <Callout tone="tip" title="What the worker agents are for">

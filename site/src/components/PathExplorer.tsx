@@ -19,7 +19,7 @@ const nodeMeta: Record<string, { label: string; note: string }> = {
   '110': { label: '110', note: 'Feature backlog map' },
   '201': { label: '201', note: 'Feature overview' },
   '202': { label: '202', note: 'Behavior spec' },
-  '301': { label: '301', note: 'Design, independent reviews, tests-first build, fresh review and refinement, validation' },
+  '301': { label: '301', note: 'Code design, tests-first build, independent diff review and bounded cleanup, validation' },
   '401 source': { label: '401', note: 'Source cleanup' },
   '401 test': { label: '401', note: 'Test cleanup' },
 };
