@@ -347,70 +347,64 @@ it('active workflow consumers do not require retired skills or a standard implem
   }
 });
 
-it('301 orders preparation, design, independent design reviews, coding, refinement, and final validation', () => {
+it('301 orders scope grounding, code design, tests-first coding, independent review, and validation', () => {
   const content = readWorkflow('skills/301-spec-implementation/SKILL.md');
-  const phases = [...content.matchAll(/^### Phase (\d) - (.+)$/gm)];
-  expect(phases.map((phase) => phase[1])).toEqual(['0', '1', '2', '3', '4', '5']);
+  const phases = [...content.matchAll(/^## Phase (\d) - (.+)$/gm)];
+  expect(phases.map((phase) => phase[1])).toEqual(['0', '1', '2', '3', '4']);
   expect(phases.map((phase) => phase[2]).join(' → ')).toMatch(
-    /Prepare.*Design Brief.*Independent Design Review.*Tests-First.*Review and Refinement.*Final Validation/,
+    /Ground Scope and Reuse.*Code Design and Shared Check Plan.*Tests-First Implementation.*Independent Review and Bounded Cleanup.*Isolated Validation and Close/,
   );
+  expect(implementationWorkflow()).toMatch(/No automatic designer, explorer, independent pre-implementation design reviews/);
 });
 
 it('301 synthesizes missing upstream context inline without implicit artifact creation or coverage defaults', () => {
   const content = implementationWorkflow();
-  expect(content).toMatch(/201.*202.*guidance/);
-  expect(content).toMatch(/no folders or artifacts.*unless.*requested/);
-  expect(content).toMatch(/coverage.*existing.*request/);
-  expect(content).toMatch(/coverage.*blocking question/);
-  expect(content).toMatch(/material scenario revisions.*202-spec-design/);
-  expect(content).toMatch(/inline context.*handoff/);
+  expect(content).toMatch(/No new feature ID, folder, or artifact is required for an inline request/);
+  expect(content).toMatch(/`201`\/`202` guidance inline.*not their artifact-writing workflows/);
+  expect(content).toMatch(/if unresolved, ask for Happy Path Only, Balanced, or Comprehensive/);
+  expect(content).toMatch(/material scenario revisions through `202`/i);
 });
 
 it('301 implements existing selected scenarios without requiring a coverage-level classification', () => {
   const content = implementationWorkflow();
-  expect(content).toMatch(/Implementing existing selected scenarios does not require classifying their coverage level/);
-  expect(content).toMatch(/coverage choice is needed only when synthesizing or materially revising scenarios/i);
-  expect(content).toMatch(/generation or revision.*request or context.*blocking question/);
+  expect(content).toMatch(/Existing selected scenarios need no coverage classification/);
+  expect(content).toMatch(/synthesizing or materially revising scenarios, use the supplied coverage/);
 });
 
-it('301 gives independent read-only reviewers the same complete frozen revision, not inherited memory or sibling conclusions', () => {
+it('301 gives one fresh read-only reviewer the actual diff, not the coder summary', () => {
   const content = implementationWorkflow();
-  expect(content).toMatch(/two fresh, independent, read-only/);
-  expect(content).toMatch(/same complete frozen brief revision/);
-  expect(content).toMatch(/Never rely on inherited memory/);
-  expect(content).toMatch(/no sibling conclusions/);
-  expect(content).toMatch(/walkthrough.*completeness.*integration.*reuse/i);
-  expect(content).toMatch(/adversarial.*failure.*security.*concurrency.*compatibility/i);
+  expect(content).toMatch(/Dispatch one read-only reviewer/);
+  expect(content).toMatch(/scoped diff command \(not the diff\)/);
+  expect(content).toMatch(/rather than trusting the coder's summary/);
+  expect(content).toMatch(/Never resume, fork, or continue a worker session/);
+  expect(content).toMatch(/recheck is a fresh reviewer dispatch/i);
 });
 
-it('301 resolves readiness with evidence and requires clean reviews or an explicit caller resolution', () => {
+it('301 resolves reviews with evidence and requires clean reviews or an explicit caller resolution', () => {
   const content = implementationWorkflow();
-  expect(content).toMatch(/unresolved readiness criterion means `CHANGES_REQUIRED`/i);
-  expect(content).toMatch(/evidence, not votes/);
-  expect(content).toMatch(/severity.*evidence.*smallest fix/);
-  expect(content).toMatch(/advisories.*explicit disposition/);
-  expect(content).toMatch(/accepted revision.*coder/);
-  expect(content).toMatch(/caller resolution.*reviewed revision.*dispositions.*without restarting/i);
+  expect(content).toMatch(/Any unresolved criterion means `changes`/);
+  expect(content).toMatch(/severity, location, evidence, consequence, failed criterion, and smallest fix/);
+  expect(content).toMatch(/advisory's accepted\/deferred\/rejected disposition/);
+  expect(content).toMatch(/driver adjudicates by evidence/);
+  expect(content).toMatch(/resolution must identify that state and per-finding dispositions.*without restarting review/);
+  expect(content).toMatch(/authorization to advance is not a `CLEAN` review/);
 });
 
-it('301 caps repair rounds and invalidates design approval on material discoveries', () => {
+it('301 caps repair rounds and returns material discoveries to the driver', () => {
   const content = implementationWorkflow();
-  expect(content).toMatch(/at most two repair rounds after the initial reviews/);
-  expect(content).toMatch(/both roles.*shared assumptions/);
-  expect(content).toMatch(/`review_limit`.*not a terminal design blocker/);
-  expect(content).toMatch(/Under `901`.*Decision Consult/);
-  expect(content).toMatch(/confirmed correctness or security defect.*missing required behavior.*not.*deferred/i);
-  expect(content).toMatch(/Material design discoveries invalidate approval/);
-  expect(content).toMatch(/rechecks before further implementation/);
-  expect(content).toMatch(/same repair-round budget, never a fresh cap/);
+  expect(content).toMatch(/at most two repair\/recheck rounds after the initial diff review/);
+  expect(content).toMatch(/do not reset it for changed design or a resumed run/);
+  expect(content).toMatch(/At exhaustion return `review_limit`/);
+  expect(content).toMatch(/Required behavior, coverage, and correctness\/security defects cannot be deferred/);
+  expect(content).toMatch(/Material discoveries return to the driver: revise the brief/);
+  expect(content).toMatch(/no new caps/);
 });
 
-it('301 rebuilds interrupted design context and preserves consumed repair rounds', () => {
+it('301 rebuilds interrupted context and preserves consumed repair rounds', () => {
   const content = implementationWorkflow();
-  expect(content).toMatch(/resuming.*rebuild.*current artifacts and code/);
-  expect(content).toMatch(/rerun both independent readiness reviews only while budget remains/);
-  expect(content).toMatch(/Carry forward consumed repair rounds/);
-  expect(content).toMatch(/repair history cannot be recovered, treat the budget as exhausted/);
+  expect(content).toMatch(/If the log is gone, rebuild the brief, check plan, scoped diff, and pending findings/);
+  expect(content).toMatch(/Preserve consumed rounds/);
+  expect(content).toMatch(/repair history cannot be recovered for a pending review, treat its budget as exhausted/);
 });
 
 it('900 reports an exhausted budget without claiming convergence or stopping its caller', () => {
@@ -421,50 +415,48 @@ it('900 reports an exhausted budget without claiming convergence or stopping its
   expect(content).not.toMatch(/Step 5: Escalate on cap/);
 });
 
-it('301 re-enters the pending phase with a caller resolution rather than running initial reviews again', () => {
+it('301 re-enters the pending phase with a caller resolution rather than restarting', () => {
   const content = implementationWorkflow();
   expect(content).toMatch(/Caller resolution.*optional, on re-entry/);
-  expect(content).toMatch(/resume Step 9.*do not rerun initial reviews or repeat completed coding/);
-  expect(content).toMatch(/otherwise obtain a new caller resolution for the changed evidence/);
+  expect(content).toMatch(/resume the pending phase; do not restart completed work or reset caps/);
+  expect(content).toMatch(/matching caller resolution resumes the pending phase without restarting implementation or review/);
 });
 
 it('301 preserves tests-first checkpoints, fresh diff review, and one final multi-mode validator', () => {
   const content = implementationWorkflow();
-  expect(content).toMatch(/one implementation coder/i);
-  expect(content).toMatch(/Pre-existing failures are a blocking question/);
-  expect(content).toMatch(/No production code is written before failing/);
-  expect(content).toMatch(/actual scoped diff/);
-  expect(content).toMatch(/Preserve assertions and coverage/);
-  expect(content).toMatch(/does not invoke `401-cleanup`/);
-  expect(content).toMatch(/One `@validator` assignment, `modes: \[test, lint, build\]`/);
+  expect(content).toMatch(/Dispatch one coder/);
+  expect(content).toMatch(/Pre-existing failures require a caller decision before edits/);
+  expect(content).toMatch(/No production edits before the failing behavior is demonstrated/);
+  expect(content).toMatch(/do not weaken assertions/);
+  expect(content).toMatch(/No separate cleanup workflow, automatic `401`/);
+  expect(content).toMatch(/One `@validator` assignment with `modes: \[test, lint, build\]`/);
 });
 
 it('301 distinguishes whole-feature completion from partial-scope completion', () => {
-  const content = readWorkflow('skills/301-spec-implementation/SKILL.md');
-  const completion = content.slice(content.indexOf('**Step 19:'), content.indexOf('**Step 20:')).replace(/\s+/g, ' ');
-  expect(completion).toMatch(/only when.*explicit.*whole feature.*all acceptance gates pass/);
-  expect(completion).toMatch(/partial scope.*`implementing`.*scope complete/i);
-  expect(completion).toMatch(/Under `901`.*caller owns.*Step 22/);
+  const content = implementationWorkflow();
+  const completion = content.slice(content.indexOf('**Close scope honestly.**'), content.indexOf('**Summarize.**'));
+  expect(completion).toMatch(/Done.*only for explicit whole-feature delivery after all gates pass/);
+  expect(completion).toMatch(/Partial scope stays `implementing`/);
+  expect(completion).toMatch(/caller reserves whole-feature completion.*report scope complete/);
 });
 
-it('reviewer preserves the strict 900 verdict contract while supporting 301 review roles', () => {
+it('reviewer preserves the strict 900 verdict contract and reports the reviewed state', () => {
   const content = readWorkflow('agents/reviewer.md').replace(/\s+/g, ' ');
   expect(content).toContain('## Verdict: CLEAN');
   expect(content).toContain('## Verdict: CHANGES_REQUIRED');
   expect(content).toMatch(/any unresolved item, however\s+small, means `CHANGES_REQUIRED`/);
-  expect(content).toMatch(/301.*walkthrough/i);
-  expect(content).toMatch(/adversarial/i);
-  expect(content).toMatch(/Out-of-criteria observations/);
-  expect(content).toMatch(/For `301`, include the reviewed revision even when clean/);
+  expect(content).toMatch(/walkthroughs and adversarial reviews/);
+  expect(content).toMatch(/out-of-criteria observations/);
+  expect(content).toMatch(/the reviewed revision\/state/);
 });
 
 it('901 routes exhausted 301 reviews through the decider without resetting the budget', () => {
   const content = readWorkflow('skills/901-feature-loop/SKILL.md').replace(/\s+/g, ' ');
-  expect(content).toMatch(/`301`.*`review_limit`.*Review-Limit Resolution/);
-  expect(content).toMatch(/Never restart.*reset.*budget/);
-  expect(content).toMatch(/pending `301`.*rebuild.*re-review/);
-  expect(content).toMatch(/prior ledger.*not design approval/);
-  expect(content).toMatch(/includes.*independent design reviews/);
+  expect(content).toMatch(/`301` `review_limit`.*Review-Limit Resolution/);
+  expect(content).toMatch(/Never restart a skill to reset its review budget/);
+  expect(content).toMatch(/pending `301`.*rebuild them against current code/);
+  expect(content).toMatch(/Resume its pending phase, not fresh pre-implementation reviews/);
+  expect(content).toMatch(/`301` independent diff review/);
 });
 
 it('901 makes one bounded evidence-backed decision at every review limit and keeps verdicts honest', () => {

@@ -10,6 +10,9 @@ description: >
 
 # Run Log
 
+For human-facing Markdown, prefer headings and labeled bullets; use tables only for compact comparisons.
+Keep required structured syntax unchanged.
+
 Every subagent call is a **fresh context**. Never resume, fork, or continue a worker session. The
 log is the only memory shared between calls: the orchestrator writes the brief and the assignment,
 the worker reads only what its assignment names and appends one result. Requires `jq`.

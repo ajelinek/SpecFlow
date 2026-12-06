@@ -16,6 +16,7 @@ The calling agent is the driver and dispatches the coder, reviewer, and validato
 current context cannot dispatch workers, stop and report that to the user instead of adding a relay
 layer or replacing independent review with self-review.
 
+For human-facing Markdown, prefer headings and labeled bullets; use tables only for compact comparisons.
 Keep required structured syntax unchanged.
 
 Run in order: code-grounded design using `engineering-principles` → tests → implementation →

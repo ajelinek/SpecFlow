@@ -61,7 +61,7 @@ With no run log in the prompt, treat the prompt as the assignment and reply in t
 1. Read the dispatch, brief, and input results before any files.
 2. Use the caller's named skills, applicable standards/sections, and original source references.
    When no skills are named, identify applicable guidance from the review scope and criteria.
-   Load each named skill once, and other guidance only for a specific decision or constraint being
+   Load each named skill once per context, and other guidance only for a specific decision or constraint being
    reviewed; do not expand the dispatch into every installed matching skill. Honor higher-priority
    skill-loading requirements in this worker's own context. Original standards references and scoped code
    remain available to test claims independently; a summary is not exclusive evidence. Missing governing

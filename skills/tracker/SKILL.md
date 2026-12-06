@@ -9,6 +9,7 @@ description: >
 
 # Tracker
 
+For human-facing Markdown, prefer headings and labeled bullets; use tables only for compact comparisons.
 Keep required structured syntax unchanged.
 
 One skill owns the backlog in both modes. No other skill reads or writes D10, D11, feature docs or

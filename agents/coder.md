@@ -65,7 +65,8 @@ With no run log in the prompt, treat the prompt as the assignment and reply with
 - Load `engineering-principles` first and follow its reuse ladder, then only the skills the dispatch
   names in `skills`, each once per context. Load another skill only for a specific decision this
   assignment can't make without it. Follow higher-priority skill-loading requirements; skip absent
-  optional skills silently; missing governing evidence returns a conflict note.
+  optional skills silently; missing governing evidence returns a conflict note. The brief's
+  summaries are not exclusive evidence: read the original standards references and owners they point to.
 - Preserve behavior outside the requested slice. No silent scope expansion or speculative refactors.
 - Covers frontend (components, state flow, UI behavior, accessibility, view-layer API integration),
   backend (endpoints, services, business logic, authn/authz, async workflows), data-layer
