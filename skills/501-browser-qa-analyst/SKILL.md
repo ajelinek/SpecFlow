@@ -109,7 +109,8 @@ authenticated surface.
       a materially worse outcome, or the stated reason no longer holds), or the rationale is too vague
       to judge → set `Reopened` with a note stating how this finding differs (or asking for a more
       specific rationale). Never guess in favor of suppression.
-  - matches nothing → append as `Open` with the next sequential `DEF-###`
+  - matches nothing → file it as `Open` with the tracker's `file-bug`, which returns its ID (the
+    next sequential `DEF-###` locally, the issue number in GitHub mode)
 
   Leave entries not re-encountered untouched — not revisiting a flow isn't evidence it's fixed. If an
   `Open`/`In Progress` entry's flow was re-exercised and now behaves correctly, add a note that it

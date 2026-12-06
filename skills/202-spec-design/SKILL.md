@@ -18,7 +18,7 @@ status tracking. `overview.md` defines feature scope; `specs.feature` defines be
 don't duplicate the overview here. The file lives in the feature folder defined by
 `201-high-level-design` (`<fid>-<feature-slug>`).
 
-**Output**: the feature's scenarios, through the `tracker` skill (`update-body <fid> scenarios`) —
+**Output**: the feature's scenarios, through the `tracker` skill (`update-body <id> scenarios`) —
 `.specflow/features/<fid>-<feature-slug>/specs.feature` in local mode, the `scenarios` section of the
 feature issue in GitHub mode (one checkbox per scenario, then the Gherkin with no `@status_*` tags;
 the checkbox is the status). Load `tracker` first.
@@ -96,7 +96,7 @@ question, not permission to infer behavior.
   tracker's size budget.
 
 - [ ] **Step 6: Write and summarize.** Update existing scenarios in place, then append truly new
-  modules/scenarios, and write them with the tracker's `update-body <fid> scenarios`. Report where
+  modules/scenarios, and write them with the tracker's `update-body <id> scenarios`. Report where
   they were written (path or issue number), `TS#` scenarios updated, new scenarios and their `TS#` range,
   coverage level, missing context that may affect coverage, a suggested later pass if coverage was
   Happy Path Only, and suggest `301-spec-implementation` for substantial feature delivery next.

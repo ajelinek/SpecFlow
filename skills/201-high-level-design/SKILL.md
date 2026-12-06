@@ -16,7 +16,7 @@ Keep required structured syntax unchanged.
 Produce a short document covering only a feature's business scope and primary user journey — no test
 detail, no implementation design.
 
-**Output**: the feature's overview, through the `tracker` skill (`update-body <fid> overview`) —
+**Output**: the feature's overview, through the `tracker` skill (`update-body <id> overview`) —
 `.specflow/features/<fid>-<feature-slug>/overview.md` in local mode, the `overview` section of the
 feature issue in GitHub mode. Load `tracker` first.
 
@@ -36,8 +36,8 @@ unanswered instead of guessing.
 
 ## Feature Folder Rule
 
-Every feature artifact (`overview.md`, `specs.feature`, …) lives in one stable
-folder: `.specflow/features/<fid>-<feature-slug>/`. `fid` (e.g. `F013`) and `feature-slug` are
+Local mode only (GitHub mode keeps the artifacts in the issue body). Every feature artifact (`overview.md`, `specs.feature`, …) lives in one stable
+folder: `.specflow/features/<fid>-<feature-slug>/`. `fid` (the tracker's ID, e.g. `F013`) and `feature-slug` are
 separate required values; the slug alone is never an acceptable folder name, even temporarily.
 
 - `feature-slug`: the feature name in lowercase kebab-case, filler punctuation removed.
@@ -50,11 +50,12 @@ separate required values; the slug alone is never an acceptable folder name, eve
 ## Steps
 
 - [ ] **Step 1: Resolve feature identity.** Look the feature up with the tracker's `list`/`get`. If
-  it's there, use its `F-ID` and behavior bullets as the scope anchor. If not, ask whether to add it
-  to the backlog first (tracker `create`) or explicitly assign an `F-ID` — never write the overview
-  without one. In GitHub mode an explicitly assigned `F-ID` still goes through `create` (with its
-  collision check), so the issue exists before Step 7. Local mode: build the folder per the Feature Folder Rule and use that exact string for
-  every path.
+  it's there, use its ID (exactly as the tracker returns it) and behavior bullets as the scope
+  anchor. If not, ask whether to add it to the backlog first (tracker `create`, which returns the ID)
+  or, in local mode only, explicitly assign an `F###` — never write the overview without an ID. In
+  GitHub mode the ID is always the issue number from `create`, so the issue exists before Step 7.
+  Local mode: build the folder per the Feature Folder Rule and use that exact string for every
+  path.
 
 - [ ] **Step 2: Load context.** Start with the request and any existing overview (tracker `get`). Consult the
   relevant D01/D02/D07 or domain-knowledge sections only for a product, architecture, navigation, or
@@ -88,7 +89,7 @@ separate required values; the slug alone is never an acceptable folder name, eve
 - [ ] **Step 7: Write and summarize.** Use `./templates/overview.md`. Local mode: front matter
   `feature` (slug), `fid`, and `status: todo`; `status` is the feature lifecycle source of truth
   (`todo` → `implementing` → `done`), updated in place; the file never moves between directories.
-  GitHub mode: write it with `update-body <fid> overview` (no front matter; the issue's state is the
-  status), then `set-status <fid> "In Progress"`. Report the resolved `fid`, `feature-slug`, where it
+  GitHub mode: write it with `update-body <id> overview` (no front matter; the issue's state is the
+  status), then `set-status <id> "In Progress"`. Report the resolved ID, `feature-slug`, where it
   was written (path or issue number), missing context that may affect accuracy, and suggest
   `202-spec-design` next.

@@ -495,7 +495,7 @@ it('901 checks pending and terminal ledger state before treating an overview as 
   expect(identity).toMatch(/incomplete.*overrides.*Done status/i);
   expect(identity).toMatch(/cap-only terminal.*Review-Limit Resolution/i);
   expect(identity).toMatch(/substantive blocker.*leave the branch unmerged/i);
-  expect(identity).toMatch(/Never use a new `F-ID`.*reset.*budget/);
+  expect(identity).toMatch(/Never use a new feature ID.*reset.*budget/);
   expect(identity).toMatch(/consumed repair rounds.*not reset/i);
 });
 

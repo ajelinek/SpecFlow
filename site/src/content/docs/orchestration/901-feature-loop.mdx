@@ -89,13 +89,13 @@ Nine event types cover the logged run: `run_init` (once, at branch creation), `s
 
 A log line is staged in its own step's commit, so it can't hold that commit's SHA. Instead, each `step_complete` records `prev_commit`, the commit before it, and `run_complete` records the merge commit. On resume, those SHAs are checked against `git log`.
 
-Step 3 checks the existing ledger before treating an overview's `done` status as completed work or assigning a new F-ID. An incomplete run retains its feature identity even if the overview is stale. A prior cap-only terminal result resumes through Review-Limit Resolution: reconstruct the current scope and evidence, append a `resume` and a consult referencing the old terminal's timestamp as `supersedes_terminal`, and never rewrite history. A resume entry alone does not clear the old stop: its resolution must be verified. Underlying substantive blockers still need repair or an evidence-backed rejection.
+Step 3 checks the existing ledger before treating an overview's `done` status as completed work or creating a new feature ID. An incomplete run retains its feature identity even if the overview is stale. A prior cap-only terminal result resumes through Review-Limit Resolution: reconstruct the current scope and evidence, append a `resume` and a consult referencing the old terminal's timestamp as `supersedes_terminal`, and never rewrite history. A resume entry alone does not clear the old stop: its resolution must be verified. Underlying substantive blockers still need repair or an evidence-backed rejection.
 
 A run interrupted mid-module resumes on the current working tree at the first scenario without a `scenario_complete` line, carrying consumed repair rounds forward. Rebuild a pending `301` brief from current artifacts and code; re-review while budget remains, otherwise use Review-Limit Resolution. Missing repair history counts as an exhausted budget. Reuse a recorded resolution only when scope, revision, and evidence still match, finishing pending corrections/verification rather than consulting again or assuming the choice was applied. Resuming never resets review budgets.
 
 ## What it produces
 
-- A dedicated `feature/<fid>-<feature-slug>` branch, created from the current branch, with a commit after every stage
+- A dedicated `feature/<fid>-<feature-slug>` branch (`feature/F013-invoice-approval` locally, `feature/42-invoice-approval` in GitHub mode), created from the current branch, with a commit after every stage
 - A green four-layer baseline (`@validator`: unit, integration/e2e, lint, build) confirmed before any branch or design work starts
 - Every design/spec artifact (`201` overview, `202` specs) reviewed and refined by `900-feedback-loop` before the run advances
 - Each `301`'s in-memory design reviewed for readiness independently, with explicit decider resolutions at exhausted review budgets
@@ -108,7 +108,7 @@ A run interrupted mid-module resumes on the current working tree at the first sc
 
 ## Required inputs
 
-- **Feature identity** — a name and/or `F-ID`, resolved the same way `201` resolves it; ambiguity here routes through the Decision Consult rather than blocking
+- **Feature identity** — a name and/or feature ID (`F013` locally, the issue number `#42` in GitHub mode), resolved the same way `201` resolves it; ambiguity here routes through the Decision Consult rather than blocking
 - **Round 2 coverage** — one of `none`, `balanced`, `comprehensive` (defaults to `balanced` if unstated)
 - **Workflow fit** — confirmation this is genuinely a whole-feature run, not a quick fix, a substantial chunk suited to `301`, or an already-changed scope suited to `401`
 

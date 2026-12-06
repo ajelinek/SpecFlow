@@ -3,6 +3,21 @@
 SpecFlow follows semantic versioning. The version lives in `.claude-plugin/plugin.json`; bump it
 and add an entry here for every release, so plugin installs update only when it changes.
 
+## 0.3.0 — 2026-12-06
+
+### Changed
+
+- GitHub mode uses the issue number as the feature or bug ID (`#42`) instead of a made-up
+  `F###`/`DEF-###` title prefix. Titles carry the name only; `create` takes the ID from GitHub, so the
+  next-ID scan and collision check are gone. Branches and run directories use the bare number
+  (`feature/42-expense-approval`).
+- The tracker owns IDs: a new **IDs** section defines the display, path-safe and link forms per
+  mode, and every other skill passes the ID through as the tracker returns it. Commit and PR text
+  cites the link form (`owner/name#42` when issues live in another repo) and never a closing keyword.
+- `import` gives each issue a new number, keeps `Imported from F013` in the body so old references
+  still resolve through `get`, and reports the old → new mapping. Existing GitHub-mode backlogs
+  keep their prefixed titles until edited; `get` by issue number works on them unchanged.
+
 ## 0.2.0 — 2026-12-03
 
 ### Added

@@ -122,7 +122,7 @@ several docs at once, don't re-read files already in context, and keep raw test 
 
 - [ ] **Resolve scope and context.** Load `tracker` and read the feature's overview and scenarios
       (`get`) when present.
-      No new `F-ID`, folder, or artifact is required for an inline request. Use `201`/`202` guidance
+      No new feature ID, folder, or artifact is required for an inline request. Use `201`/`202` guidance
       inline for missing context, not their artifact-writing workflows. Existing selected scenarios
       need no coverage classification. When synthesizing or materially revising scenarios, use the
       supplied coverage; if unresolved, ask for Happy Path Only, Balanced, or Comprehensive.

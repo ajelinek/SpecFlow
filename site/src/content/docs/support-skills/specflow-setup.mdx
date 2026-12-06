@@ -12,7 +12,7 @@ import PromptBlock from '../../../components/PromptBlock.astro';
 
 `specflow-setup` prepares a repository for SpecFlow. Run it once per project, and again when you want to change one of its choices. It does four things:
 
-1. **Backlog tracker** — keep features and defects in local files (`local`, the default) or in GitHub issues (`github`). Choosing GitHub checks `gh`, creates the labels and issue templates, and can import an existing local backlog.
+1. **Backlog tracker** — keep features and defects in local files (`local`, the default) or in GitHub issues (`github`). Choosing GitHub checks `gh`, creates the labels and issue templates, and can import an existing local backlog. In GitHub mode the issue number is the feature or bug ID (`#42`); imported `F###`/`DEF-###` IDs keep resolving through an `Imported from` line in each issue.
 2. **`.specflow/AGENTS.md`** — writes the standard guide: feature isolation and the rule that implementation work never edits the design docs. It also offers a one-line pointer to it in root `CLAUDE.md` or `AGENTS.md` so agents actually find it.
 3. **Worker models (optional)** — pin a model and effort for any of `coder`, `reviewer`, `validator`, `designer`, and `decider`. Unpinned roles use your session model.
 4. **Workers for Codex, Copilot CLI, or OpenCode** — those installs carry the skills but not the workers, so setup writes the five agents in each tool's format.

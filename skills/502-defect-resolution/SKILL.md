@@ -87,7 +87,7 @@ silently.
   currently be active (`Open`, `In Progress`, `Reopened`) — flag
   and skip any that aren't. Otherwise target all Active entries.
 
-- [ ] **Step 2: Dispatch the next entry to `402`** — one at a time in ascending `DEF-###` order,
+- [ ] **Step 2: Dispatch the next entry to `402`** — one at a time in ascending ID order,
   never concurrently, since fixes can touch overlapping files. Pass: failure anchor = this entry, its fields copied into the brief (402 never
   reads the backlog);
   execution surface derived from its `Found on` flow (usually UI; mixed if the repro hits an API
@@ -100,15 +100,16 @@ silently.
 
 - [ ] **Step 4: Commit this entry** — `402`'s file changes plus, in local mode, this entry's D11
   update in one commit scoped to this entry only (never batch entries). With no code changes, commit
-  just the D11 update if the file changed. In GitHub mode the message names the issue
-  (`fix: DEF-003 (#42) …`), and with no code changes there is nothing to commit.
+  just the D11 update if the file changed. The message cites the entry's link form from the tracker
+  (`fix: DEF-003 …` locally, `fix: #42 …` or `fix: owner/name#42 …` in GitHub mode), never a closing
+  keyword; in GitHub mode with no code changes there is nothing to commit.
 
 - [ ] **Step 5: Loop** Steps 2-4 over the remaining targets.
 
 - [ ] **Step 6: Compact and write** (local mode only). Run **Compaction** over the whole **Resolved Defects** section
   (not just this run's entries), moving any entry that became terminal this run into it.
 
-- [ ] **Step 7: Summarize.** Per entry: `DEF-###`, `402`'s classification, resulting status, whether
+- [ ] **Step 7: Summarize.** Per entry: its ID, `402`'s classification, resulting status, whether
   committed. Then: entries auto-set `Not a Defect`; judgment entries awaiting a human UX call; entries
   left open on a blocking question or failed reproduction; entries compacted; remaining Active size.
 

@@ -48,12 +48,12 @@ Only D10, D11 and the feature folders move to GitHub. D01–D09, D08's page desi
 |---|---|---|
 | `list` | read D10 (features by domain) or D11 (bugs) | `gh issue list` by kind or domain label |
 | `get <id>` | the D10/D11 entry plus the feature folder's files | the issue, its body sections, labels, state |
-| `create` | add the D10 entry or domain section (`110`'s template) | create the domain label, or the issue with its labels, parent and blockers |
+| `create` | add the D10 entry or domain section (`110`'s template); returns the ID | create the domain label, or the issue with its labels, parent and blockers; returns the ID |
 | `update-body <id> <section>` | write `overview.md` or `specs.feature` | replace one marked body section |
 | `set-status <id> <status>` | `overview.md` `status:` only (the D10 emoji changes only where a caller's own step says so) | labels and open/closed state |
 | `tick <id> <TS###>` | the scenario's tag to `@status_done`; untick → `@status_pending` | tick or untick the scenario's checkbox |
 | `file-bug` / `update-bug` | add or edit a D11 entry (`501`'s template) | create or edit a bug issue |
-| `comment-bug <DEF-###>` | append to the entry's **Notes** | add an issue comment |
+| `comment-bug <id>` | append to the entry's **Notes** | add an issue comment |
 | `setup` | — | labels and issue templates |
 | `import` | — | move D10, D11 and feature folders into issues |
 
@@ -65,12 +65,38 @@ own beyond what their local-mode steps already describe.
 
 ---
 
+## IDs
+
+The ID is whatever `create` (or `file-bug`) returns and `get`/`list` give back. Callers treat it as
+opaque: they pass it on exactly as received and never compute, format or parse one themselves. Only
+this skill knows the format for the mode.
+
+| Form | Local | GitHub |
+|---|---|---|
+| Display (chat, reports, logs, briefs) | `F013`, `DEF-003` | `#42` |
+| Path-safe (branch, run directory, any file name) | `F013`, `DEF-003` | `42` |
+| Link (commit messages, PR text) | `F013`, `DEF-003` | `#42`, or `owner/name#42` when `github.repo` is not this checkout's `origin` |
+
+- **Local.** Features `F###` (sub-features included) and bugs `DEF-###`; globally unique, never
+  reused, never renumbered. The next ID is one past the highest ever used, retired and closed
+  included. Only `110`, `201` or `901` (with a consult) assign a feature ID; only `501` assigns a
+  `DEF-###`.
+- **GitHub.** The issue number is the ID; GitHub assigns it at `create` and nobody computes one.
+  Features and bugs share the repo's number sequence, so a number names exactly one issue; the
+  `feature`/`bug` label says which kind. Titles carry the name only, no ID prefix.
+- **Input.** `get` accepts the display or path-safe form; in GitHub mode also the issue URL. An
+  `F###` or `DEF-###` in GitHub mode resolves only through an imported issue's `Imported from` line;
+  otherwise it is "not found". Never guess a match.
+- **Links never close.** Commit and PR text cites the link form only, never a closing keyword
+  (`fixes`, `closes`, `resolves`): status belongs to `set-status`, and an auto-close on merge would
+  override it (Won't Fix, Not a Defect).
+
+---
+
 ## Rules
 
-- **IDs.** Features `F###` (sub-features included) and bugs `DEF-###`; globally unique, never
-  reused, never renumbered. Domains have no ID: the kebab-case slug is the name, so renaming one is
-  a deliberate rename everywhere it appears. The next ID is one past the highest ever used, retired and closed included. Only
-  `110`, `201` or `901` (with a consult) assign a feature ID; only `501` assigns a `DEF-###`.
+- **IDs.** The tracker owns every feature and bug ID; see **IDs** above. Domains have no ID: the
+  kebab-case slug is the name, so renaming one is a deliberate rename everywhere it appears.
 - **Domains.** Every feature belongs to exactly one domain; refuse a second. Domains have no
   status and are never closed; they last as long as the product does.
 - **Parent features.** A feature too big for one iteration is split into sub-features. The parent

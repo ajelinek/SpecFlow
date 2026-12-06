@@ -55,8 +55,10 @@ local mode; `domain:<slug>` labels and feature issues (`create`) in GitHub mode.
   feature: keep its description and bullets, and split it into sub-features, each a full slice with
   its own ID and the parent recorded.
 
-- [ ] **Step 5: Assign IDs, status, and ordering.** Globally unique feature IDs `F001`, `F002`, …
-  that are never reused (the tracker's ID rule), sub-features included; default status To Do.
+- [ ] **Step 5: Assign IDs, status, and ordering.** Local mode: globally unique feature IDs `F001`,
+  `F002`, … that are never reused (the tracker's ID rule), sub-features included. GitHub mode: assign
+  none; each feature's ID is the issue number `create` returns in Step 7, so record dependencies and
+  parents by name until then. Default status To Do.
   Domains have no ID or status: the slug is the name. Order foundational slices before dependents.
 
 - [ ] **Step 6: Quality check.** Each feature is a true vertical slice, not a layer task or chore;
@@ -64,8 +66,8 @@ local mode; `domain:<slug>` labels and feature issues (`create`) in GitHub mode.
   distinct nouns, not outcomes or layers; every feature has exactly one domain; user-named priorities are represented.
 
 - [ ] **Step 7: Write and summarize.** Local mode: use `./templates/T10 - Feature Overview.md`.
-  GitHub mode: the tracker's `create` for each new domain label, then each feature (description and
-  bullets as its `plan` section, its `domain:<slug>` label, a parent feature as its parent issue,
-  dependencies as blocked-by links); edit existing ones with `update-body`. Then report
+  GitHub mode: the tracker's `create` for each new domain label, then each feature in dependency
+  order (description and bullets as its `plan` section, its `domain:<slug>` label, a parent feature
+  as its parent issue, dependencies as blocked-by links, using the IDs earlier `create`s returned); edit existing ones with `update-body`. Then report
   domain and feature counts, missing docs that may shift the list, good starting features, and
   suggest `201-high-level-design` for the first one.

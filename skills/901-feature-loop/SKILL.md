@@ -4,9 +4,9 @@ description: >
   Use `901` to run one feature end-to-end, headless, on its own git branch: high-level design,
   happy-path specs, test-driven build-out committed per module, cleanup, optional expanded coverage,
   a whole-feature review, and a validated merge back. Trigger it for prompts like "901", "feature
-  loop", "master loop this feature", or "run the full pipeline for feature F013" when a feature should
+  loop", "master loop this feature", or "run the full pipeline for feature F013" (or "#42") when a feature should
   go from a bare name to a merged, cleaned-up branch.
-argument-hint: "[feature-name-or-fid] [round-2-coverage: none|balanced|comprehensive]"
+argument-hint: "[feature-name-or-id] [round-2-coverage: none|balanced|comprehensive]"
 ---
 
 # 901 - Feature Loop
@@ -43,8 +43,8 @@ feature issue in GitHub mode); a feature branch with commits, merged back; and
 
 ## Required Inputs
 
-1. **Feature identity** — a name and/or `F-ID`, resolved as `201` does (an existing backlog entry,
-   or an explicit new `F-ID`). Don't create the branch before it resolves (Step 3).
+1. **Feature identity** — a name and/or feature ID (`F013` locally, `#42` in GitHub mode),
+   resolved as `201` does (an existing backlog entry, or a new one from the tracker's `create`). Don't create the branch before it resolves (Step 3).
 2. **Round 2 coverage** — `none`, `balanced`, or `comprehensive`; default `balanced`, stated in the
    final summary. Round 1 is always Happy Path Only and always runs.
 3. **Workflow fit** — a whole feature justifying full BDD rigor and branch-level traceability. For an
@@ -77,6 +77,10 @@ feature issue in GitHub mode); a feature branch with commits, merged back; and
   GitHub mode, a failed issue write ends the run at that step: append `terminal` with the `gh` error,
   keep every commit, and return a terminal report so the run resumes once the write works. Never
   carry on with the issue out of step with the log.
+- **Feature ID:** take it from the tracker exactly as returned and never build one. `<fid>` in
+  branch names, run directories and log fields is the tracker's path-safe form (`F013` locally,
+  `42` in GitHub mode); briefs and reports use the display form (`#42`), and commit messages the
+  link form.
 - Keep working state to feature identity, branch name, base branch, and current stage. The commit
   ledger, consults, gate results, and Feedback Pass counts live in `implementation-log.jsonl` — read
   it back rather than carrying transcripts or re-deriving from memory.
@@ -100,7 +104,7 @@ feature issue in GitHub mode); a feature branch with commits, merged back; and
 artifact). Here there is no human and no room for their full context, so run each in its own
 `general-purpose` subagent. The brief carries everything the skill would otherwise ask for:
 
-- the resolved feature identity (`F-ID`, name, slug, folder path) — the skill must never re-resolve it
+- the resolved feature identity (ID, name, slug, folder path in local mode) — the skill must never re-resolve it
 - the skill and its arguments (for `202`, this round's coverage level)
 - an instruction to run the real skill and follow its own steps and quality checks. Local mode:
   write its artifact to disk. GitHub mode: write nothing to the issue and set no status; return the
@@ -340,27 +344,27 @@ entries). Each line has a `type` and `ts` (ISO 8601):
       no feature work has started. Don't create the branch or begin Phase 1 until it's green. Skip on
       resume: the baseline was established when the run started, and later gates cover resumed work.
 
-- [ ] **Step 3: Resolve feature identity** per `201`'s rule (tracker `get`/`list` for an `F-ID`).
+- [ ] **Step 3: Resolve feature identity** per `201`'s rule (tracker `get`/`list` for the ID).
       Inspect the `implementation-log.jsonl` of the newest earlier `*-901-<fid>-*` run directory
       (never this run's own, created at Step 1), if any, before interpreting a Done status as a
-      completed feature or considering a new `F-ID`. When the run resumes that ledger, switch `RUN`
+      completed feature or considering a new feature ID. When the run resumes that ledger, switch `RUN`
       and `LOG` to its directory so every later line lands in the same ledger:
       - A prior cap-only terminal routes through Review-Limit Resolution, including a stopped `301`
         or Feature Review. A substantive blocker overrides stale overview status: report it and
-        leave the branch unmerged unless evidence shows it is fixed. Never use a new `F-ID` to reset
+        leave the branch unmerged unless evidence shows it is fixed. Never use a new feature ID to reset
         a review budget.
       - An incomplete ledger (no `run_complete` for this run, including pending stages) overrides
-        a Done status for routing. Keep the existing `F-ID`; consult — resume from its last
+        a Done status for routing. Keep the existing ID; consult — resume from its last
         recorded step, or restart from Phase 1; default: resume. Follow the Implementation Log resume
         protocol and append a `resume` line. Consumed repair rounds are carried forward, not reset by
         a restart or branch change; unrecoverable repair history counts as an exhausted review budget.
 
       Apply the remaining cases only when no pending or unresolved terminal ledger state exists:
-      - No entry → consult — assign the next `F-ID` and add it to the backlog now (tracker
-        `create`), or treat the name as a near-match of an existing entry; default: assign new.
+      - No entry → consult — add it to the backlog now (tracker `create`, which returns the ID), or
+        treat the name as a near-match of an existing entry; default: assign new.
       - A parent feature (it has sub-features) → it isn't built directly; run its first
         sub-feature that isn't Done instead, in ID order, and say so in the summary.
-      - The feature is Done → consult — new run under a new `F-ID` for follow-on work, or
+      - The feature is Done → consult — new run under a new feature (tracker `create`) for follow-on work, or
         end with a terminal report; default: new run.
       - In Progress without the log → consult — restart from Phase 1, or infer a resume point from
         the branch's commits and the ticked scenarios; default: restart (no trustworthy resume
@@ -458,7 +462,7 @@ entries). Each line has a `type` and `ts` (ISO 8601):
       pass on the same code (Step 20 clean or decider-resolved, Step 21 green) — confirming the whole
       feature passes its required acceptance gates —
       local mode sets `status: done` in `overview.md`, and 🟢 Done on the `D10` entry when D10 tracks
-      this `F-ID`; commit: `901: mark <feature-slug> done`. GitHub mode changes nothing here: the issue
+      this ID; commit: `901: mark <feature-slug> done`. GitHub mode changes nothing here: the issue
       closes after Step 23's merge. Scenario-scoped `301` successes cannot make this update.
 
 - [ ] **Step 23: Merge back.** `git merge --no-ff feature/<fid>-<feature-slug>` into the base branch.

@@ -15,7 +15,9 @@ OWNER=${R%/*}; NAME=${R#*/}
 
 ## Data model
 
-- **Kind:** title prefix plus a label: `F008 — Name` + `feature`, `DEF-003 — Title` + `bug`.
+- **ID:** the issue number (SKILL.md **IDs**): `#42` to display, `42` in paths.
+- **Kind:** a label, `feature` or `bug`. The title is the name only (`Expense approval`), with no ID
+  prefix.
 - **Domain:** a `domain:<slug>` label, exactly one per feature. The label's description holds the
   domain's one-sentence scope (GitHub allows 100 characters). A bug takes its feature's domain label
   when known. Renaming a domain is `gh label edit`, which every issue picks up.
@@ -122,20 +124,25 @@ gh issue list --repo "$R" --label feature --state all --limit 1000 \
   --json number,title,state,stateReason,labels
 ```
 
-Same with `bug`, or `domain:<slug>` for one domain's features. Parse the ID from the title prefix.
+Same with `bug`, or `domain:<slug>` for one domain's features. The ID is `number`.
 Domains: `gh label list --repo "$R" --search domain: --json name,description`.
 
 ### `get <id>`
 
-Find the number from `list` (the kind's label, `--state all`), matching the title prefix `"$ID —"`
-exactly. Don't use `--search`: GitHub's search index lags, so an issue created moments ago can be
-missing from it. Then read it:
+Normalize the ID to a bare number: strip a leading `#`, or take the last path segment of an issue
+URL (`…/issues/42`). Then read it directly:
 
 ```sh
 gh issue view "$N" --repo "$R" --json number,title,body,state,stateReason,labels,updatedAt,comments
 ```
 
-An ID with no issue is "not found", not an error. Return the body split by section.
+An ID with no issue is "not found", not an error. Check the issue has the expected kind's label;
+a feature `get` that lands on a bug (or the reverse) is "not found" too. Return the body split by
+section.
+
+A legacy `F###` or `DEF-###` (from before import) resolves through the `Imported from` line: `list`
+the kind with `body` added to `--json` and match `Imported from <ID>` exactly. No match is "not
+found". Don't use `--search` for this: GitHub's search index lags.
 
 ### `create`
 
@@ -147,20 +154,18 @@ gh label create "domain:$SLUG" --repo "$R" --description "<one sentence, ≤100 
 
 For a feature or bug:
 
-1. Next ID: `list` the kind with `--state all`, take the highest number + 1.
-2. Create:
+1. Create, and take the ID from the URL it prints:
    ```sh
-   gh issue create --repo "$R" --title "F008 — Name" --label feature,domain:$SLUG --body-file <body>
+   URL=$(gh issue create --repo "$R" --title "Name" --label feature,domain:$SLUG --body-file <body>)
+   N=${URL##*/}                              # the ID; return it as #$N
    ```
-3. **Collision check:** `list` the kind again (no `--search`) and match the prefix exactly. If
-   another issue holds the ID with a lower number, retitle yours to the next free ID and check again.
-4. Parent (sub-feature under its parent feature, bug under feature) — the API takes the child's
+2. Parent (sub-feature under its parent feature, bug under feature) — the API takes the child's
    `id`, not its number:
    ```sh
    CHILD_ID=$(gh api "repos/$R/issues/$CHILD" --jq .id)
    gh api -X POST "repos/$R/issues/$PARENT/sub_issues" -F sub_issue_id="$CHILD_ID"
    ```
-5. Blockers, one call per dependency:
+3. Blockers, one call per dependency:
    ```sh
    BLOCKER_ID=$(gh api "repos/$R/issues/$BLOCKER" --jq .id)
    gh api -X POST "repos/$R/issues/$N/dependencies/blocked_by" -F issue_id="$BLOCKER_ID"
@@ -199,13 +204,17 @@ them for the caller to commit. When `R` is another repo, skip the templates and 
 ### `import`
 
 1. **Dry run first.** List every domain label, feature and bug that would be created, with its
-   target status, domain, parent and blockers; the `.md` and `.feature` files that go into each body; and any other
+   old ID, target status, domain, parent and blockers; the `.md` and `.feature` files that go into each body; and any other
    file, which is left in place. Report bodies that would pass the budget and how they'd be
    condensed. Stop for the caller's confirmation.
-2. **Reconcile what exists.** An ID that already has an issue isn't created again; bring its
+2. **Reconcile what exists.** An old ID that already has an issue (its `Imported from` line) isn't
+   created again; bring its
    state, labels and body sections in line with the source instead, so a re-run finishes whatever
    an interrupted one left half done.
-3. **Create** domain labels, then features, then bugs, keeping every F and DEF ID.
+3. **Create** domain labels, then features, then bugs. Each gets a new issue number; the old
+   `F###`/`DEF-###` survives only as the body's first line, `Imported from F013` (above the first
+   section marker), so old references in commits and chat still resolve through `get`. Keep the
+   old → new mapping for the links in step 4 and the final report.
    - Domains: each D10 section becomes `domain:<slug>`, its italic line the label description. An
      older D10 with capability sections (`C001 — Name: subtitle`) maps each to a domain whose slug
      is the name before the colon in kebab-case (`C001 — Pilot Light: …` → `domain:pilot-light`);
@@ -219,7 +228,8 @@ them for the caller to commit. When `R` is another repo, skip the templates and 
    - Bugs: the entry's fields, **Rationale** included, → the `specflow:bug` section; its **Notes**
      (recurrences, triage notes) → one `comment-bug`, skipped on a re-run when that comment is
      already there.
-4. **Link** parents (a sub-feature's **Parent** line), then blockers, once every issue exists. Read the existing links first and skip
+4. **Link** parents (a sub-feature's **Parent** line), then blockers, once every issue exists,
+   translating each old ID through the mapping. Read the existing links first and skip
    any already there; GitHub refuses a duplicate with a 422.
    ```sh
    gh api "repos/$R/issues/$PARENT/sub_issues" --jq '.[].number'
@@ -228,4 +238,4 @@ them for the caller to commit. When `R` is another repo, skip the templates and 
 5. **Delete** D10, D11 and the imported files with `git rm`, then set `"tracker": "github"` and
    `github.repo` in `.specflow/specflow.json`, creating it if missing and keeping its other keys
    (`models`). This is the only place the config is written when there
-   was something to import. Leave the commit to the caller.
+   was something to import. Report the old → new ID table. Leave the commit to the caller.
