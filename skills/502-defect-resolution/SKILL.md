@@ -15,7 +15,7 @@ For human-facing Markdown, prefer headings and labeled bullets; use tables only 
 Keep required structured syntax unchanged.
 
 Work the defect backlog toward resolution, through the `tracker` skill:
-`.specflow/docs/D11-exploratory-defects.md` in local mode, bug issues in GitHub mode. Load `tracker`
+`.specflow/docs/D11-exploratory-defects.md` in local mode, bug issues in issue mode. Load `tracker`
 at Step 1. `502` makes every backlog update for an entry — notes, `402`'s triage note, status —
 in both modes; `402` only returns its note. For each targeted **Active
 Defects** entry, dispatch it to `402-test-correction` (which accepts a `DEF-###` as its failure
@@ -44,7 +44,7 @@ policy.
 
 - **Resolution** (default) — Steps 1-7.
 - **Compact-only** — "502 compact", "compact the defect backlog", or similar. No `402` calls and no
-  source/test edits; runs only **Compaction**, reformatting the D11 file. Local mode only: in GitHub
+  source/test edits; runs only **Compaction**, reformatting the D11 file. Local mode only: in issue
   mode closed issues already stay out of the way, so report that there is nothing to compact.
 
 ---
@@ -95,14 +95,14 @@ silently.
   a boundary). `402` builds its own change window. Let it run to completion, including its fix.
 
 - [ ] **Step 3: Record and apply the Status Mapping.** Add `402`'s triage note to the entry (its
-  `Notes` locally, a `comment-bug` in GitHub mode), update `Rationale` when applicable
+  `Notes` locally, a `comment-bug` in issue mode), update `Rationale` when applicable
   (`update-bug`), then `set-status`.
 
 - [ ] **Step 4: Commit this entry** — `402`'s file changes plus, in local mode, this entry's D11
   update in one commit scoped to this entry only (never batch entries). With no code changes, commit
   just the D11 update if the file changed. The message cites the entry's link form from the tracker
-  (`fix: DEF-003 …` locally, `fix: #42 …` or `fix: owner/name#42 …` in GitHub mode), never a closing
-  keyword; in GitHub mode with no code changes there is nothing to commit.
+  (`fix: DEF-003 …` locally, the tracker's link form such as `fix: #42 …`, `fix: owner/name#42 …` or `fix: PROJ-42 …` in issue mode), never a closing
+  keyword; in issue mode with no code changes there is nothing to commit.
 
 - [ ] **Step 5: Loop** Steps 2-4 over the remaining targets.
 

@@ -52,16 +52,19 @@ it('feature design and test-only context loading no longer require an upstream d
   expect(tests).toMatch(/does not require upstream doc synchronization/);
 });
 
-it('setup covers only tracker, .specflow guidance, model pins, and non-Claude workers', () => {
+it('setup covers only tracker, .specflow guidance, model pins, and Codex workers', () => {
   const setup = read('skills/specflow-setup/SKILL.md');
   const workers = read('skills/specflow-setup/references/workers.md');
   expect(readdirSync(resolve(ROOT, 'skills/specflow-setup/references'))).toEqual(['workers.md']);
-  expect(setup).toMatch(/Backlog tracker.*`local` or `github`/);
+  expect(setup).toMatch(/Backlog tracker/);
+  expect(setup).toMatch(/`local`, `github`, `gitlab` or `jira`/);
+  expect(setup).toMatch(/None found/);
   expect(setup).toMatch(/context-manager.*initialize/);
   expect(setup).toMatch(/"models"/);
   expect(setup).not.toMatch(/user-wide/);
   expect(workers).toMatch(/full body/);
-  expect(workers).toMatch(/Codex CLI.*Copilot CLI.*OpenCode/);
+  expect(workers).toMatch(/\.codex\/agents\/<role>\.toml/);
+  expect(workers).not.toMatch(/Copilot|OpenCode/);
 });
 
 it('orchestrators pass configured worker models at dispatch', () => {

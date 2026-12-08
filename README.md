@@ -120,18 +120,21 @@ npx skills add ajelinek/SpecFlow --skill '*'  # install every skill
 npx skills add ajelinek/SpecFlow --list       # preview the catalog
 ```
 
-This installs skills only. Run `specflow-setup` next to add the worker agents.
+This installs skills only. `specflow-setup` supports Claude Code and Codex; on other tools, copy
+the worker agents from `agents/` by hand.
 
 ### Set up a project
 
 Run `specflow-setup` once per repository. It:
 
-1. Asks where the backlog lives: `local` files (default) or GitHub issues, and imports an existing
-   local backlog on request.
+1. Asks where the backlog lives: `local` files (default), or GitHub, GitLab, or Jira issues. For an
+   issue tracker it finds a CLI (`gh`, `glab`, `acli`), MCP server, connector, or skill you already
+   have, checks it reaches the project, and records it; it installs nothing, and with nothing found
+   it says what to add and stays local. It imports an existing local backlog on request.
 2. Creates `.specflow/AGENTS.md` (feature isolation and doc-update rules) and offers a one-line
    pointer to it in root `CLAUDE.md` / `AGENTS.md`.
 3. Optionally pins a model per worker role.
-4. For Codex, Copilot CLI, or OpenCode, installs the five worker agents in that tool's format.
+4. For Codex, installs the five worker agents in Codex's TOML format.
 
 With the Claude Code plugin, steps 1–3 are all there is. Setup writes project files only; it does not
 install tools, change settings or permissions, or commit.
@@ -148,7 +151,7 @@ Workers inherit your session model by default. To pin a role, add `models` to
 On Claude Code, every orchestrating skill passes the role's `model` (an alias: `opus`, `sonnet`,
 `haiku`, `fable`) and `effort` when it dispatches the worker, so the plugin's agent files stay
 untouched and plugin updates keep working. Commit the file to share the choice with your team. On
-Codex, Copilot CLI, and OpenCode the model is written into the installed worker file instead.
+Codex the model is written into the installed worker file instead.
 
 ## Custom Agents
 

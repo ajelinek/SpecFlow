@@ -46,7 +46,7 @@ Run it once in each project:
 
 <PromptBlock title="Run this" text={`Run specflow-setup.`} />
 
-It asks where the backlog lives (local files or GitHub issues), writes `.specflow/AGENTS.md`, and offers to pin a model per worker role (`coder`, `validator`, `designer`, `reviewer`, `decider`); unpinned roles use your session model. For Codex, Copilot CLI, or OpenCode it also installs the five workers. It writes project files only. See **[SpecFlow Setup](../support-skills/specflow-setup/)** for details.
+It asks where the backlog lives (local files, or GitHub, GitLab, or Jira issues through a CLI, MCP server, or connector you already have), writes `.specflow/AGENTS.md`, and offers to pin a model per worker role (`coder`, `validator`, `designer`, `reviewer`, `decider`); unpinned roles use your session model. For Codex it also installs the five workers. It writes project files only. See **[SpecFlow Setup](../support-skills/specflow-setup/)** for details.
 
 <Callout tone="tip" title="When the workers matter most">
   Full `301`, `302`, `401`, and `402` runs are designed around these workers. To copy the Claude-format agent files by hand after a skills install, use **[Custom Agents](./custom-agents/)**.

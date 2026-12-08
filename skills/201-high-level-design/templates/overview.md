@@ -5,10 +5,10 @@ This template is filled in by the 201-high-level-design skill.
 
 Output path rule:
   `.specflow/features/<fid>-<feature-slug>/overview.md`
-  Never write this file to a slug-only folder. (Local mode; GitHub mode writes the body below,
+  Never write this file to a slug-only folder. (Local mode; issue mode writes the body below,
   without front matter, to the issue's `overview` section.)
 
-Feature ID: the tracker's display form, exactly as returned (`F013` locally, `#42` in GitHub mode).
+Feature ID: the tracker's display form, exactly as returned (`F013` locally, `#42` or `PROJ-42` in issue mode).
   Replace `F000` with it; never make one up.
 
 Status lifecycle — set the `status` field in the front matter block below:

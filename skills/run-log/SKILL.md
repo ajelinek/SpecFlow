@@ -35,7 +35,7 @@ mkdir -p "$RUN" && touch "$LOG"
   resuming it, add `-2`, `-3`, and so on.
 - Command output goes in `$RUN/logs/<dispatch id>-<label>.log` (e.g. `d4-test.log`). The OS cleans
   the temp directory; don't delete a run directory yourself, so it stays available for look-back.
-- Durable project records (D11, specs, overviews, or their GitHub issues) stay where the `tracker`
+- Durable project records (D11, specs, overviews, or their tracker issues) stay where the `tracker`
   skill puts them. `901`'s `implementation-log.jsonl` lives in its run directory beside
   `events.jsonl`. The run log is the run's working record, not a committed artifact.
 
@@ -61,7 +61,7 @@ One compact JSON object per line. Four types only. Omit empty or unused fields; 
   mapping, resolved assumptions, open questions, or a designer brief. Everything a fresh worker
   needs that the repo doesn't already say.
 - **`refs`** — pointers to repo content: `specs/F013/specs.feature:12-48`, `overview.md#Scope`.
-  Content with no repo home (synthesized scenarios, or scenarios and overviews kept in GitHub issues)
+  Content with no repo home (synthesized scenarios, or scenarios and overviews kept in tracker issues)
   goes in `design`.
 - **`owners`** — reuse decisions: `"src/cart.service.ts: extend (owns persistence)"`.
 - **`rules`** — edit boundaries, constraints, non-goals, `pre-existing: <paths>` (dirty before the

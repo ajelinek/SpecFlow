@@ -19,7 +19,7 @@ action: "Send an event reminder" is a feature, and it belongs to the domain it m
 too long.
 
 **Output**: the backlog, through the `tracker` skill — `.specflow/docs/D10-feature-overview.md` in
-local mode; `domain:<slug>` labels and feature issues (`create`) in GitHub mode. Load `tracker` first.
+local mode; domains and feature issues (`create`) in issue mode. Load `tracker` first.
 
 ---
 
@@ -43,7 +43,7 @@ local mode; `domain:<slug>` labels and feature issues (`create`) in GitHub mode.
   language (not a technical layer such as "API" or "database"), usually matching how the code is
   organized. Reuse existing domains before adding one; a new domain is for a genuinely new area, not
   for a new batch of work. Give each a kebab-case slug and a one-sentence scope (at most 100
-  characters, so it fits a GitHub label description). Confirm new domain names with the user before
+  characters, so it fits a GitHub or GitLab label description). Confirm new domain names with the user before
   decomposing.
 
 - [ ] **Step 4: Decompose into thin vertical slices.** Prefer more small, reviewable features over
@@ -56,8 +56,8 @@ local mode; `domain:<slug>` labels and feature issues (`create`) in GitHub mode.
   its own ID and the parent recorded.
 
 - [ ] **Step 5: Assign IDs, status, and ordering.** Local mode: globally unique feature IDs `F001`,
-  `F002`, … that are never reused (the tracker's ID rule), sub-features included. GitHub mode: assign
-  none; each feature's ID is the issue number `create` returns in Step 7, so record dependencies and
+  `F002`, … that are never reused (the tracker's ID rule), sub-features included. Issue mode: assign
+  none; each feature's ID is the one `create` returns in Step 7, so record dependencies and
   parents by name until then. Default status To Do.
   Domains have no ID or status: the slug is the name. Order foundational slices before dependents.
 
@@ -66,8 +66,8 @@ local mode; `domain:<slug>` labels and feature issues (`create`) in GitHub mode.
   distinct nouns, not outcomes or layers; every feature has exactly one domain; user-named priorities are represented.
 
 - [ ] **Step 7: Write and summarize.** Local mode: use `./templates/T10 - Feature Overview.md`.
-  GitHub mode: the tracker's `create` for each new domain label, then each feature in dependency
-  order (description and bullets as its `plan` section, its `domain:<slug>` label, a parent feature
-  as its parent issue, dependencies as blocked-by links, using the IDs earlier `create`s returned); edit existing ones with `update-body`. Then report
+  Issue mode: the tracker's `create` for each new domain, then each feature in dependency
+  order (description and bullets as its `plan` section, its domain, a parent feature
+  as its parent, dependencies as blocked-by links, using the IDs earlier `create`s returned); edit existing ones with `update-body`. Then report
   domain and feature counts, missing docs that may shift the list, good starting features, and
   suggest `201-high-level-design` for the first one.
