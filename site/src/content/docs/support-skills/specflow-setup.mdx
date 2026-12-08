@@ -1,6 +1,6 @@
 ---
 title: SpecFlow Setup
-description: Set up SpecFlow in a project — where the backlog lives, the .specflow/AGENTS.md guide, optional per-role worker models, and the worker agents for non-Claude tools.
+description: Set up SpecFlow in a project — where the backlog lives, the .specflow/AGENTS.md guide, optional per-role worker models, and the worker agents for Codex.
 sidebar:
   order: 1
 ---
@@ -10,12 +10,12 @@ import PromptBlock from '../../../components/PromptBlock.astro';
 
 ## What this skill is for
 
-`specflow-setup` prepares a repository for SpecFlow. Run it once per project, and again when you want to change one of its choices. It does four things:
+`specflow-setup` prepares a repository for SpecFlow on Claude Code and Codex. Run it once per project, and again when you want to change one of its choices. It does four things:
 
-1. **Backlog tracker** — keep features and defects in local files (`local`, the default) or in GitHub issues (`github`). Choosing GitHub checks `gh`, creates the labels and issue templates, and can import an existing local backlog. In GitHub mode the issue number is the feature or bug ID (`#42`); imported `F###`/`DEF-###` IDs keep resolving through an `Imported from` line in each issue.
+1. **Backlog tracker** — keep features and defects in local files (`local`, the default) or in GitHub, GitLab, or Jira issues. Setup doesn't install anything for the tracker: it looks for what you already have (a CLI such as `gh`, `glab`, or `acli`, an MCP server or connector, or a skill), checks it can reach the project, and records it. If nothing is there it tells you what to add and leaves the backlog local. It then creates the labels (or maps Jira's issue types and workflow statuses) and can import an existing local backlog. In issue mode the tracker's own key is the feature or bug ID (`#42`, `PROJ-42`); imported `F###`/`DEF-###` IDs keep resolving through an `Imported from` line in each issue.
 2. **`.specflow/AGENTS.md`** — writes the standard guide: feature isolation and the rule that implementation work never edits the design docs. It also offers a one-line pointer to it in root `CLAUDE.md` or `AGENTS.md` so agents actually find it.
 3. **Worker models (optional)** — pin a model and effort for any of `coder`, `reviewer`, `validator`, `designer`, and `decider`. Unpinned roles use your session model.
-4. **Workers for Codex, Copilot CLI, or OpenCode** — those installs carry the skills but not the workers, so setup writes the five agents in each tool's format.
+4. **Workers for Codex** — the Codex install carries the skills but not the workers, so setup writes the five agents in Codex's TOML format.
 
 <Callout tone="tip" title="With the Claude Code plugin there is little to do">
   The plugin already installs every skill and all five workers. Setup only asks the tracker question, writes `.specflow/AGENTS.md`, and offers model pins.
@@ -29,7 +29,7 @@ Plugin agent files can't be edited per project, so pins live in `.specflow/specf
 { "models": { "validator": { "model": "haiku", "effort": "low" } } }
 ```
 
-Every SpecFlow skill that dispatches a worker reads this file and passes the role's `model` and `effort` with the dispatch. The plugin's files stay untouched, plugin updates keep working, and committing the file shares the choice with your team. On Claude Code, `model` is an alias: `opus`, `sonnet`, `haiku`, or `fable`. On Codex, Copilot CLI, and OpenCode the model goes into the installed worker file instead.
+Every SpecFlow skill that dispatches a worker reads this file and passes the role's `model` and `effort` with the dispatch. The plugin's files stay untouched, plugin updates keep working, and committing the file shares the choice with your team. On Claude Code, `model` is an alias: `opus`, `sonnet`, `haiku`, or `fable`. On Codex the model goes into the installed worker file instead.
 
 ## When NOT to use it
 

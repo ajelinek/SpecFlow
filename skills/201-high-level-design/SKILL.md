@@ -18,7 +18,7 @@ detail, no implementation design.
 
 **Output**: the feature's overview, through the `tracker` skill (`update-body <id> overview`) —
 `.specflow/features/<fid>-<feature-slug>/overview.md` in local mode, the `overview` section of the
-feature issue in GitHub mode. Load `tracker` first.
+feature issue in issue mode. Load `tracker` first.
 
 ---
 
@@ -36,7 +36,7 @@ unanswered instead of guessing.
 
 ## Feature Folder Rule
 
-Local mode only (GitHub mode keeps the artifacts in the issue body). Every feature artifact (`overview.md`, `specs.feature`, …) lives in one stable
+Local mode only (issue mode keeps the artifacts in the issue body). Every feature artifact (`overview.md`, `specs.feature`, …) lives in one stable
 folder: `.specflow/features/<fid>-<feature-slug>/`. `fid` (the tracker's ID, e.g. `F013`) and `feature-slug` are
 separate required values; the slug alone is never an acceptable folder name, even temporarily.
 
@@ -53,7 +53,7 @@ separate required values; the slug alone is never an acceptable folder name, eve
   it's there, use its ID (exactly as the tracker returns it) and behavior bullets as the scope
   anchor. If not, ask whether to add it to the backlog first (tracker `create`, which returns the ID)
   or, in local mode only, explicitly assign an `F###` — never write the overview without an ID. In
-  GitHub mode the ID is always the issue number from `create`, so the issue exists before Step 7.
+  issue mode the ID is always the one `create` returns, so the issue exists before Step 7.
   Local mode: build the folder per the Feature Folder Rule and use that exact string for every
   path.
 
@@ -89,7 +89,7 @@ separate required values; the slug alone is never an acceptable folder name, eve
 - [ ] **Step 7: Write and summarize.** Use `./templates/overview.md`. Local mode: front matter
   `feature` (slug), `fid`, and `status: todo`; `status` is the feature lifecycle source of truth
   (`todo` → `implementing` → `done`), updated in place; the file never moves between directories.
-  GitHub mode: write it with `update-body <id> overview` (no front matter; the issue's state is the
+  Issue mode: write it with `update-body <id> overview` (no front matter; the issue's state is the
   status), then `set-status <id> "In Progress"`. Report the resolved ID, `feature-slug`, where it
   was written (path or issue number), missing context that may affect accuracy, and suggest
   `202-spec-design` next.

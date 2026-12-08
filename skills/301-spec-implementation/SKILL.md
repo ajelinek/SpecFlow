@@ -159,7 +159,7 @@ several docs at once, don't re-read files already in context, and keep raw test 
     transitions, scenario → source changes → observable tests, applicable standards/UI constraints,
     resolved assumptions, and remaining questions. For an inline request without a spec file,
     include the complete synthesized scenarios;
-  - `refs`: pointers to the selected scenarios and governing doc sections. In GitHub tracker mode the
+  - `refs`: pointers to the selected scenarios and governing doc sections. In issue tracker mode the
     scenarios and overview live in an issue, not the repo, so put the selected scenarios' Gherkin and
     the overview sections the work needs into `design` as text; workers never read the issue;
   - `owners`: existing owners and reuse candidates with the chosen action and reason, and concrete
@@ -300,7 +300,7 @@ still apply. Targeted checks never replace broader acceptance gates owned by the
 
 - [ ] **Close scope honestly.** Recommend human review for high-impact architecture, public interfaces,
       or data/security boundaries. Set an existing feature Done (tracker `set-status`) only for explicit
-      whole-feature delivery after all gates pass; in GitHub mode, tick each delivered scenario
+      whole-feature delivery after all gates pass; in issue mode, tick each delivered scenario
       first. Partial scope stays `implementing`. If the caller reserves
       whole-feature completion, leave status `implementing` and report scope complete to the caller.
 

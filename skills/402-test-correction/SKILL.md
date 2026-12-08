@@ -75,7 +75,7 @@ The third bucket is mandatory — don't force every failure into "test bug" or "
   record pre-existing failures that weaken confidence.
 
 - [ ] **Step 3: Load intent sources** — the test name and body, `.feature` file and feature
-  `overview.md` (or, in GitHub tracker mode, the scenario and overview text the caller passed in),
+  `overview.md` (or, in issue tracker mode, the scenario and overview text the caller passed in),
   implementation doc, inline comments, nearby assertions, adjacent tests — to
   understand what the test protects.
 

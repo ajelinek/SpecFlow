@@ -20,7 +20,7 @@ don't duplicate the overview here. The file lives in the feature folder defined 
 
 **Output**: the feature's scenarios, through the `tracker` skill (`update-body <id> scenarios`) —
 `.specflow/features/<fid>-<feature-slug>/specs.feature` in local mode, the `scenarios` section of the
-feature issue in GitHub mode (one checkbox per scenario, then the Gherkin with no `@status_*` tags;
+feature issue in issue mode (one checkbox per scenario, then the Gherkin with no `@status_*` tags;
 the checkbox is the status). Load `tracker` first.
 
 ---
@@ -81,7 +81,7 @@ question, not permission to infer behavior.
   - each scenario independently runnable; `Scenario Outline` when a flow varies only by data
   - every new scenario has a path tag (`@happyPath`, `@errorPath`, `@edgePath`). Local mode: also
     `@status_pending`; status tags track lifecycle in place: `@status_pending` →
-    `@status_implementing` → `@status_done`. GitHub mode: no status tag; a new scenario gets an
+    `@status_implementing` → `@status_done`. Issue mode: no status tag; a new scenario gets an
     unticked checkbox
   - `Given` preconditions, `When` the primary user action, `Then`/`And` observable outcomes
   - **steps describe behavior, not implementation**: "The user sees a confirmation message" is valid;
@@ -91,8 +91,8 @@ question, not permission to infer behavior.
 
 - [ ] **Step 5: Quality check.** Every scenario validates a user-observable outcome; existing
   scenarios were extended where cleaner; no new `TS#` gaps or duplicates; all new scenarios are
-  pending (`@status_pending` locally, unticked in GitHub mode); scenario kinds match the coverage level; valid Gherkin; every scenario sits in a
-  `TSM#` module; in GitHub mode, every scenario has exactly one checkbox and the body fits the
+  pending (`@status_pending` locally, unticked in issue mode); scenario kinds match the coverage level; valid Gherkin; every scenario sits in a
+  `TSM#` module; in issue mode, every scenario has exactly one checkbox and the body fits the
   tracker's size budget.
 
 - [ ] **Step 6: Write and summarize.** Update existing scenarios in place, then append truly new

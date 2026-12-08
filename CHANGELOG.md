@@ -3,6 +3,27 @@
 SpecFlow follows semantic versioning. The version lives in `.claude-plugin/plugin.json`; bump it
 and add an entry here for every release, so plugin installs update only when it changes.
 
+## 0.4.0 — 2026-12-07
+
+### Added
+
+- GitLab and Jira trackers alongside GitHub. Any non-local tracker is now **issue mode**: a shared
+  model (`tracker/references/issue-mode.md`: body sections, statuses, write protocol, `import`) plus
+  one mapping file per provider (`github.md`, `gitlab.md`, `jira.md`). Jira keys (`PROJ-42`) are the
+  ID there; domains are epics, statuses map onto the project's workflow at setup, and body sections
+  use headings because Jira drops HTML comments.
+- Each tracker records its `access` path: `gh`, `glab`, `acli`, or `mcp:<server>`. The tracker uses
+  only that path and never ships or calls a client of its own; a `github` block without `access`
+  keeps using `gh`.
+
+### Changed
+
+- `specflow-setup` targets Claude Code and Codex. For an issue tracker it looks for a CLI, MCP
+  server, connector or skill the user already has, verifies it reaches the project, and records it;
+  with none it says what to add and leaves the backlog local. It installs nothing.
+- Copilot CLI and OpenCode worker installs are no longer part of setup; copy `agents/` by hand there.
+- Skills say "issue mode" instead of "GitHub mode", and ID examples include Jira keys.
+
 ## 0.3.0 — 2026-12-06
 
 ### Changed
