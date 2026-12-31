@@ -131,3 +131,4 @@ to the caller.
 - [ ] **Step 9: Write and summarize.** Files created or updated, whether a legacy `CLAUDE.md` was
   used as migration input or changed with authorization, any remaining duplicate guidance, why nested
   `AGENTS.md` overlays were added (or skipped), the evidence behind them, and low-confidence areas.
+  Installed plugins, skills and connectors are out of scope here; point to `context-trim` for those.

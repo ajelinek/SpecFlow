@@ -380,6 +380,8 @@ These are support workers, not the main user-facing interface. The main interfac
 These are useful support skills, but they are not part of the core SpecFlow feature workflow.
 
 - `context-manager`: create or refresh `CLAUDE.md` files based on the actual repo
+- `context-trim`: turn off the plugins, skills, MCP servers and connectors a project doesn't need, for
+  that project only
 
 Like the rest of the numbered catalog, it can trigger from a matching prompt — you do not
 need to type an exact slash command.

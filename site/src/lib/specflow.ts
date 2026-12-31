@@ -376,6 +376,14 @@ export const skills: Skill[] = [
     category: 'Bonus Skills',
   },
   {
+    slug: 'context-trim',
+    label: 'context-trim',
+    purpose: "Turn off the plugins, skills, MCP servers, and connectors a project doesn't need, for that project only.",
+    whenToUse: 'Use it when tools installed for other projects are taking up context in this one.',
+    tier: 'bonus',
+    category: 'Bonus Skills',
+  },
+  {
     slug: 'gap-check',
     label: 'gap-check',
     purpose: "Resolve a workflow's declared Required Inputs from existing context first, then ask about only what's left, one question at a time with a recommended answer.",
@@ -481,6 +489,7 @@ export const starlightSidebar = [
       { slug: 'support-skills', label: 'Overview' },
       'support-skills/specflow-setup',
       'support-skills/context-manager',
+      'support-skills/context-trim',
       'support-skills/gap-check',
       'support-skills/engineering-principles',
     ],

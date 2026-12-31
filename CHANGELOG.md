@@ -3,6 +3,16 @@
 SpecFlow follows semantic versioning. The version lives in `.claude-plugin/plugin.json`; bump it
 and add an entry here for every release, so plugin installs update only when it changes.
 
+## 0.5.0 — 2026-12-31
+
+### Added
+
+- `context-trim`: turns off the plugins, skills, MCP servers and connectors a project doesn't need,
+  for that project only. A bundled read-only script reports what loads, its context cost, and how
+  often the project's past sessions used it; the skill proposes a list and applies it on approval as
+  overrides in `.claude/settings.local.json` (or the project's `.codex/config.toml`). `audit` writes
+  nothing and `restore` undoes it. `specflow-setup` and `context-manager` mention it in their reports.
+
 ## 0.4.0 — 2026-12-07
 
 ### Added
