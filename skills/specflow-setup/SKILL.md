@@ -124,4 +124,5 @@ rerun writes nothing. Never overwrite a file the user customized without asking.
 
 - [ ] **Step 6: Report.** List what changed (paths), what was already in place, the tracker and the
   access path it uses, pinned roles, and anything blocked or left for the user (a commit, a missing
-  CLI or connector, a session restart, a declined step). Keep it short.
+  CLI or connector, a session restart, a declined step). Mention that `context-trim` can turn off
+  plugins, skills and connectors this project doesn't need. Keep it short.

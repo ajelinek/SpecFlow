@@ -1,0 +1,58 @@
+---
+title: Context Trim
+description: Turn off the plugins, skills, MCP servers, and connectors a project doesn't need, for that project only.
+sidebar:
+  order: 3
+---
+
+import Callout from '../../../components/Callout.astro';
+import PromptBlock from '../../../components/PromptBlock.astro';
+
+## What this skill is for
+
+Plugins, skills, and connectors you install for one project load in all of them. `context-trim` compares what loads in the current project with what the project uses, proposes what to switch off, and applies the list once you agree. Nothing is uninstalled, and other projects don't change.
+
+It has three modes:
+
+- **`trim`** (default) — audit, propose, and apply on your yes
+- **`audit`** — show the proposal and write nothing
+- **`restore`** — turn items back on
+
+## How it decides
+
+A bundled read-only script lists every enabled plugin, skill, and MCP server, with the context cost of plugins and skills and how often this project's past sessions used each one. The skill then checks that against the project's stack and docs:
+
+- **Keep** — used here, or fits the stack or planned work
+- **Turn off** — never used here and unrelated to the project
+- **Ask** — the evidence is thin or conflicts, including plugins that work through hooks and so never show a use
+
+SpecFlow itself and whatever reaches your backlog tracker are always kept.
+
+## What it writes
+
+On Claude Code the overrides go in `.claude/settings.local.json`, which is personal to you:
+
+| Item | Override |
+|---|---|
+| Plugin | `enabledPlugins`, set to `false` |
+| Personal or project skill | `skillOverrides`, set to `off` |
+| One connector or MCP server | an entry in `deniedMcpServers` |
+| All claude.ai connectors | `disableClaudeAiConnectors` |
+
+A plugin is all or nothing: its skills can't be turned off one at a time. On Codex, overrides go in the project's `.codex/config.toml`; there is no usage data there, so the skill asks more.
+
+<Callout tone="tip" title="Start a new session afterward">
+  A running session keeps what it already loaded. Run `/context` in a new one to see the difference. Claude Code may say a connector you turned off is "blocked by enterprise policy"; that is this project's own setting, and `restore` removes it.
+</Callout>
+
+## Common prompts
+
+<PromptBlock title="Prompt" text={`Run context-trim.`} />
+
+<PromptBlock title="Prompt" text={`Run context-trim in audit mode.`} />
+
+<PromptBlock title="Prompt" text={`Run context-trim to restore the Slack connector here.`} />
+
+## Relationship to Context Manager
+
+[`context-manager`](../context-manager/) writes the guidance agents read about your repo. `context-trim` changes which tools load beside it.
